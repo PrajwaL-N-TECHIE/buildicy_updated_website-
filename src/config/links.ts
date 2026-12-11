@@ -40,6 +40,12 @@ export const PORTAL_LINKS = {
   verify: "https://verify.buildicy.com",
 };
 
+export const BUILDICY_MAPS_URL =
+  "https://www.google.com/maps/place/Buildicy/@11.0099237,76.9601749,12z/data=!4m14!1m7!3m6!1s0x62df6f3b1d440293:0x5c80b390a64a4e94!2sBuildicy!8m2!3d11.0099236!4d76.9601748!16s%2Fg%2F11_26jnqgq!3m5!1s0x62df6f3b1d440293:0x5c80b390a64a4e94!8m2!3d11.0099236!4d76.9601748!16s%2Fg%2F11_26jnqgq?hl=en&entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D";
+
+export const BUILDICY_MAPS_EMBED_URL =
+  "https://maps.google.com/maps?q=11.0099236,76.9601748&z=13&output=embed";
+
 export interface EcosystemPortal {
   id: string;
   name: string;
