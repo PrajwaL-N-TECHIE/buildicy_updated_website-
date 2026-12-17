@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as EdutechRouteImport } from './routes/edutech'
 import { Route as FoundersRouteImport } from './routes/founders'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EdutechRoute = EdutechRouteImport.update({
+  id: '/edutech',
+  path: '/edutech',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FoundersRoute = FoundersRouteImport.update({
@@ -38,12 +44,14 @@ const PrivacyRoute = PrivacyRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
+  '/edutech': typeof EdutechRoute
   '/founders': typeof FoundersRoute
   '/privacy': typeof PrivacyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
+  '/edutech': typeof EdutechRoute
   '/founders': typeof FoundersRoute
   '/privacy': typeof PrivacyRoute
 }
@@ -51,20 +59,22 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
+  '/edutech': typeof EdutechRoute
   '/founders': typeof FoundersRoute
   '/privacy': typeof PrivacyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contact' | '/founders' | '/privacy'
+  fullPaths: '/' | '/contact' | '/edutech' | '/founders' | '/privacy'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contact' | '/founders' | '/privacy'
-  id: '__root__' | '/' | '/contact' | '/founders' | '/privacy'
+  to: '/' | '/contact' | '/edutech' | '/founders' | '/privacy'
+  id: '__root__' | '/' | '/contact' | '/edutech' | '/founders' | '/privacy'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactRoute: typeof ContactRoute
+  EdutechRoute: typeof EdutechRoute
   FoundersRoute: typeof FoundersRoute
   PrivacyRoute: typeof PrivacyRoute
 }
@@ -83,6 +93,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/edutech': {
+      id: '/edutech'
+      path: '/edutech'
+      fullPath: '/edutech'
+      preLoaderRoute: typeof EdutechRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/founders': {
@@ -105,6 +122,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactRoute: ContactRoute,
+  EdutechRoute: EdutechRoute,
   FoundersRoute: FoundersRoute,
   PrivacyRoute: PrivacyRoute,
 }
