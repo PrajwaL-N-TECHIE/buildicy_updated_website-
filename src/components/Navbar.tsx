@@ -18,7 +18,7 @@ export function Arrow({ className = "" }: { className?: string }) {
 
 interface NavbarProps {
   onOpenAudit?: () => void;
-  activeRoute?: "home" | "founders" | "contact" | "privacy";
+  activeRoute?: "home" | "founders" | "edutech" | "contact" | "privacy";
 }
 
 export function Navbar({ onOpenAudit, activeRoute }: NavbarProps) {
@@ -114,6 +114,16 @@ export function Navbar({ onOpenAudit, activeRoute }: NavbarProps) {
             FAQ
           </a>
           <Link
+            to="/edutech"
+            className={`link-line transition-colors ${
+              activeRoute === "edutech"
+                ? "text-purple-600 font-bold border-b-2 border-purple-600 pb-0.5"
+                : "hover:text-purple-600"
+            }`}
+          >
+            EduTech
+          </Link>
+          <Link
             to="/founders"
             className={`link-line transition-colors ${
               activeRoute === "founders"
@@ -179,6 +189,16 @@ export function Navbar({ onOpenAudit, activeRoute }: NavbarProps) {
                 <span className="text-slate-300">→</span>
               </a>
             ))}
+            <Link
+              to="/edutech"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`py-3.5 border-b border-slate-100 flex items-center justify-between hover:text-purple-600 transition-colors ${
+                activeRoute === "edutech" ? "text-purple-600" : "text-slate-800"
+              }`}
+            >
+              EduTech
+              <span className="text-slate-300">→</span>
+            </Link>
             <Link
               to="/founders"
               onClick={() => setMobileMenuOpen(false)}
