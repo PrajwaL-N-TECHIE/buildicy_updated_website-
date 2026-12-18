@@ -573,7 +573,7 @@ function Index() {
         {/* 3. Solution: autonomous engine demo */}
         <VideoDashboardSection onOpenAudit={() => handleOpenAudit()} />
 
-        {/* 4. Proof: named case study + testimonials */}
+        {/* 4. Proof: before vs after impact */}
         <RealEstateProofOfImpact onOpenAudit={() => handleOpenAudit()} />
         <div className="section-perf">
           <FeaturedProjectsSection onOpenAudit={(pkgName) => handleOpenAudit(pkgName)} />
@@ -1611,12 +1611,12 @@ function VideoDashboardSection({ onOpenAudit }: { onOpenAudit: () => void }) {
    ========================================================================= */
 
 const INDUSTRIES = [
-  "Dental & Healthcare",
+  "All Industries",
   "Real Estate",
-  "Education",
-  "Coaching & Consulting",
+  "Education & Coaching",
+  "Healthcare",
+  "Professional Services",
   "Hospitality",
-  "Other",
 ] as const;
 
 type IndustryType = (typeof INDUSTRIES)[number];
@@ -1633,40 +1633,38 @@ interface IndustryData {
 }
 
 const INDUSTRY_DATA: Record<IndustryType, IndustryData> = {
-  "Dental & Healthcare": {
+  "All Industries": {
     starter: {
-      tagline: "For patient appointment requests & treatment enquiry capture",
+      tagline: "For inbound web enquiry capture, qualification & automated calendar booking",
       features: [
-        "Patient intake forms & instant emergency response",
-        "Treatment qualification & medical urgency scoring",
-        "Automated dental slot booking & clinic calendar sync",
-        "Automated appointment reminders cutting clinic no-shows",
-        "Front-desk patient dashboard & reception handover",
-        "Instant WhatsApp alert to clinic coordinator",
+        "AI enquiry capture & instant sub-3-second responses",
+        "BANT lead qualification & automated intent scoring",
+        "Automated appointment booking & calendar sync (Cal.com / Google)",
+        "Multi-touch reminders & 1-click AI no-show recovery",
+        "WhatsApp lead alerts & human sales rep handover",
+        "2-way CRM sync (HubSpot, GoHighLevel, Pipedrive)",
       ],
     },
     growth: {
-      tagline: "24/7 AI Clinic Receptionist for emergency calls & WhatsApp patient booking",
+      tagline: "24/7 AI Voice & WhatsApp Front Desk with missed-call recovery",
       features: [
         "Everything in Starter, plus:",
-        "24/7 AI Clinic Receptionist (Emergency triage & FAQs)",
-        "Voice AI phone agent (Inbound appointments & inquiries)",
-        "2-Way WhatsApp patient consultation & rescheduling",
-        "Missed-call recovery (Instant SMS to dropped callers)",
-        "2-Way CRM & EMR integration (Dentrix, Practo, HubSpot)",
-        "Staff alerts with patient summary & call recording",
+        "24/7 AI Voice Receptionist (Inbound triage & booking in < 400ms)",
+        "Full 2-way WhatsApp AI conversations & slot scheduling",
+        "Missed-call recovery (Automated call-to-text in < 10s)",
+        "2-way CRM pipeline sync with call summaries & recordings",
+        "Instant team alerts with qualified buyer context",
       ],
     },
     scale: {
-      tagline: "Full clinic growth engine with dormant patient recall & multi-doctor routing",
+      tagline: "Complete autonomous revenue engine with dormant lead reactivation",
       features: [
         "Everything in Growth, plus:",
-        "AI Patient Recall (wakes dormant 6-month checkup lists)",
-        "AI Conversation Insights (treatment hesitation mining)",
-        "Treatment plan conversion loop optimization",
-        "Multi-doctor & multi-branch round-robin calendar routing",
-        "Omnichannel patient capture across web, ads & phone",
-        "Dedicated clinic systems architect & priority SLA",
+        "AI Lead Reactivation (wakes dormant CRM leads without ad spend)",
+        "AI Conversation Insights (objection & drop-off mining)",
+        "AI Conversion Optimisation (monthly feedback loop tuning)",
+        "Multi-rep round-robin calendar & territory routing",
+        "Omnichannel capture across web, ads, WhatsApp & phone",
       ],
     },
   },
@@ -1678,7 +1676,7 @@ const INDUSTRY_DATA: Record<IndustryType, IndustryData> = {
         "Inbound property enquiry capture & instant lead response",
         "BANT qualification (Budget, Locality, Possession timeline)",
         "Automated site visit booking synced with broker calendar",
-        "Instant property brochure delivery via SMS & WhatsApp",
+        "Instant property brochure delivery via WhatsApp & email",
         "Automated viewing reminders cutting client no-shows",
         "Lead scoring dashboard & sales agent handover",
       ],
@@ -1688,11 +1686,10 @@ const INDUSTRY_DATA: Record<IndustryType, IndustryData> = {
       features: [
         "Everything in Starter, plus:",
         "24/7 AI Property Desk (Answers pricing, floorplans & specs)",
-        "Voice AI answering inbound buyer calls in < 350ms",
-        "2-Way WhatsApp property consultant & slot booking",
+        "Voice AI answering inbound buyer calls in < 400ms",
+        "2-Way WhatsApp property consultation & slot booking",
         "Missed-call recovery (Call-to-text when agents are touring)",
         "Full CRM sync (LeadSquared, Salesforce, HubSpot)",
-        "Instant agent alerts with buyer budget & audio transcript",
       ],
     },
     scale: {
@@ -1703,172 +1700,163 @@ const INDUSTRY_DATA: Record<IndustryType, IndustryData> = {
         "AI Objection Mining (tracks pricing & locality hesitations)",
         "Dynamic property inventory matching & follow-up tuning",
         "Multi-agent round-robin territory & project routing",
-        "Omnichannel capture across 99acres, MagicBricks, Meta & Google",
-        "Dedicated real estate systems architect & priority support",
+        "Omnichannel capture across portals, Meta, Google & phone",
       ],
     },
   },
 
-  "Education": {
+  "Education & Coaching": {
     starter: {
-      tagline: "Automated student enquiry capture & campus tour scheduling",
+      tagline: "Automated student & client enquiry capture with discovery call scheduling",
       features: [
-        "Course enquiry intake & sub-second lead response",
-        "Eligibility & intake year qualification scoring",
-        "Counselor consultation & campus visit calendar booking",
-        "Prospectus & fee structure delivery via email/WhatsApp",
-        "Reminder cadences cutting counseling no-show rates",
-        "Admissions lead dashboard & counselor handover",
+        "Course or coaching enquiry intake & sub-3-second response",
+        "Eligibility, budget & intake timeline qualification scoring",
+        "Counselor or discovery call booking (Cal.com / Google Cal)",
+        "Prospectus, syllabus & pre-call dossier delivery",
+        "Automated reminder cadences cutting no-show rates",
+        "2-way CRM sync & admissions/advisor handover",
       ],
     },
     growth: {
-      tagline: "24/7 AI Admissions Desk for course FAQs & instant WhatsApp counseling booking",
+      tagline: "24/7 AI Admissions & Advisory Desk for FAQs and WhatsApp booking",
       features: [
         "Everything in Starter, plus:",
-        "24/7 AI Admissions Receptionist (Curriculum & fee FAQs)",
-        "Voice AI hotline handling admission inquiries in real-time",
-        "Full WhatsApp 2-way student counseling & slot scheduling",
-        "Instant missed-call triage for high-volume admissions peaks",
-        "Admissions CRM sync (LeadSquared, ExtraaEdge, HubSpot)",
-        "Counselor alerts with student academic background summary",
+        "24/7 AI Receptionist (Curriculum, cohort & fee FAQs)",
+        "Voice AI hotline qualifying inbound calls in real-time",
+        "Full 2-way WhatsApp counseling & slot scheduling",
+        "Instant missed-call recovery during campaign peaks",
+        "CRM sync (LeadSquared, HubSpot, GoHighLevel, Pipedrive)",
       ],
     },
     scale: {
-      tagline: "Complete admissions engine with past-applicant reactivation & batch conversion",
+      tagline: "Complete enrollment & advisory engine with past-enquiry reactivation",
       features: [
         "Everything in Growth, plus:",
-        "AI Applicant Reactivation (wakes past-cycle enquiries)",
-        "AI Drop-off Analysis (pinpoints application friction points)",
-        "Admission conversion loop & fee objection handling tuning",
-        "Multi-counselor round-robin routing by department/course",
-        "Omnichannel capture across campus ads, web & phone",
-        "Dedicated education systems architect & priority SLA",
+        "AI Applicant Reactivation (wakes past-cycle & lost enquiries)",
+        "AI Drop-off & Objection Mining across calls and chats",
+        "Monthly enrollment & close-rate conversion tuning",
+        "Multi-counselor round-robin routing by program or cohort",
+        "Omnichannel capture across ads, LinkedIn, web & phone",
       ],
     },
   },
 
-  "Coaching & Consulting": {
+  "Healthcare": {
     starter: {
-      tagline: "High-ticket discovery call booking & pre-qualification funnel",
+      tagline: "For patient appointment requests, intake qualification & calendar booking",
       features: [
-        "Inbound client application capture & instant greeting",
-        "Strict budget & business revenue fit qualification",
-        "Automated discovery call booking on Google Cal / Calendly",
-        "Pre-call intake dossier sent to consultant before call",
-        "Multi-touch reminder cadences cutting client no-shows",
-        "Lead tracking dashboard & high-intent handover",
+        "Patient enquiry intake & instant sub-3-second response",
+        "Service & urgency qualification before slot assignment",
+        "Automated appointment booking & practitioner calendar sync",
+        "Automated visit reminders & 1-click AI no-show recovery",
+        "WhatsApp coordinator alerts & front-desk handover",
+        "2-way CRM sync & structured patient intake summary",
       ],
     },
     growth: {
-      tagline: "24/7 AI Front Desk for inbound client calls & instant WhatsApp triage",
+      tagline: "24/7 AI Receptionist for inbound patient calls & WhatsApp scheduling",
       features: [
         "Everything in Starter, plus:",
-        "24/7 AI Client Concierge (Answers methodology & pricing FAQs)",
-        "Voice AI qualifying prospective clients over phone",
-        "2-Way WhatsApp consultation scheduling & vetting",
+        "24/7 AI Front Desk (Treatment FAQs & appointment triage)",
+        "Voice AI phone agent (Inbound bookings & rescheduling)",
+        "2-Way WhatsApp patient consultation & slot confirmation",
+        "Missed-call recovery (Instant text to dropped callers)",
+        "2-Way CRM & practice system sync with call summaries",
+      ],
+    },
+    scale: {
+      tagline: "Full practice growth engine with patient recall & multi-practitioner routing",
+      features: [
+        "Everything in Growth, plus:",
+        "AI Patient Recall (re-engages dormant follow-up lists)",
+        "AI Conversation Insights (treatment hesitation mining)",
+        "Consultation-to-care conversion loop optimization",
+        "Multi-practitioner & multi-location round-robin routing",
+        "Omnichannel capture across web, ads, WhatsApp & phone",
+      ],
+    },
+  },
+
+  "Professional Services": {
+    starter: {
+      tagline: "Qualify inbound B2B & advisory enquiries and book discovery calls automatically",
+      features: [
+        "Inbound client enquiry capture & instant greeting",
+        "Scope, budget & timeline fit qualification (BANT)",
+        "Automated discovery call booking (Cal.com / Google Cal)",
+        "Pre-call intake brief delivered to your team",
+        "Automated reminders & 1-click reschedule recovery",
+        "2-way CRM sync (HubSpot, Pipedrive, GoHighLevel)",
+      ],
+    },
+    growth: {
+      tagline: "24/7 AI Client Concierge for inbound calls, vetting & WhatsApp scheduling",
+      features: [
+        "Everything in Starter, plus:",
+        "24/7 AI Front Desk (Answers service scope & process FAQs)",
+        "Voice AI qualifying prospective clients over the phone",
+        "2-Way WhatsApp consultation scheduling & follow-up",
         "Missed-call recovery (Immediate WhatsApp continuation)",
-        "Full 2-way CRM sync (HubSpot, GoHighLevel, Pipedrive)",
-        "Slack/Email alerts with enriched client business brief",
+        "Team alerts with enriched client brief & transcript",
       ],
     },
     scale: {
-      tagline: "Complete advisory growth engine with cold pipeline reactivation & objection mining",
+      tagline: "Autonomous pipeline engine with proposal reactivation & objection mining",
       features: [
         "Everything in Growth, plus:",
-        "AI Proposal Reactivation (re-engages lost deals from 3-6 mos)",
-        "AI Objection Mining (extracts hesitation patterns from sales calls)",
+        "AI Proposal Reactivation (re-engages stalled 3–6 mo deals)",
+        "AI Objection Mining (extracts pricing & scope hesitations)",
         "Monthly pitch & close-rate conversion optimization loop",
-        "Multi-partner round-robin calendar & advisory routing",
-        "Omnichannel capture across LinkedIn, YouTube, web & ads",
-        "Dedicated systems architect & white-glove advisory support",
+        "Multi-partner round-robin calendar & practice routing",
+        "Omnichannel capture across LinkedIn, web, ads & phone",
       ],
     },
   },
 
   "Hospitality": {
     starter: {
-      tagline: "Direct reservation enquiries & private event booking funnel",
+      tagline: "Direct reservation enquiries, event qualification & instant booking sync",
       features: [
         "Direct guest enquiry capture & instant confirmation",
-        "Party size, date & dining preference qualification",
-        "Table & private event calendar booking integration",
-        "Instant booking confirmation via SMS & WhatsApp",
+        "Party size, dates & preference qualification",
+        "Table, stay & private event calendar booking sync",
+        "Instant booking confirmation via WhatsApp & email",
         "Automated arrival reminders cutting cancellation rates",
         "Reservation dashboard & front-of-house handover",
       ],
     },
     growth: {
-      tagline: "24/7 AI Front Desk Concierge for guest calls, room FAQs & WhatsApp booking",
+      tagline: "24/7 AI Guest Concierge for phone enquiries, FAQs & WhatsApp booking",
       features: [
         "Everything in Starter, plus:",
-        "24/7 AI Front Desk Concierge (Room rates & menu FAQs)",
-        "Voice AI taking phone inquiries & table reservations",
+        "24/7 AI Front Desk Concierge (Availability, rates & FAQs)",
+        "Voice AI handling phone inquiries & reservation bookings",
         "Full 2-way WhatsApp guest booking & concierge chat",
-        "Zero missed reservation calls during peak dinner rush",
-        "Integration with hotel PMS / restaurant reservation system",
-        "Host alerts with VIP guest notes & special requests",
+        "Zero missed reservation calls during peak service hours",
+        "2-way CRM / booking system sync with VIP guest notes",
       ],
     },
     scale: {
-      tagline: "Autonomous guest engine with repeat stay reactivation & occupancy optimization",
+      tagline: "Autonomous guest engine with repeat stay reactivation & multi-outlet routing",
       features: [
         "Everything in Growth, plus:",
-        "AI Guest Reactivation (prompts past guests with seasonal offers)",
-        "AI Guest Review & Sentiment Mining (actionable feedback loops)",
-        "Dynamic occupancy tuning & high-demand rate notifications",
-        "Multi-property & outlet reservation routing",
+        "AI Guest Reactivation (re-engages past guests with offers)",
+        "AI Conversation Insights (guest sentiment & drop-off mining)",
+        "Seasonal occupancy & inquiry conversion optimization",
+        "Multi-property & outlet round-robin reservation routing",
         "Omnichannel capture across Google, social, web & phone",
-        "Dedicated hospitality systems architect & priority support",
-      ],
-    },
-  },
-
-  "Other": {
-    starter: {
-      tagline: "For inbound web enquiry capture & high-intent meeting booking",
-      features: [
-        "AI enquiry capture & instant sub-second responses",
-        "Lead qualification & automated ICP scoring",
-        "Personalised follow-ups & FAQ objection handling",
-        "Appointment booking & calendar integration (Cal/Google)",
-        "Automated reminders & AI No-show recovery cadences",
-        "Lead dashboard & human sales rep handover",
-      ],
-    },
-    growth: {
-      tagline: "For 24/7 Voice & WhatsApp Front Desk with missed-call recovery",
-      features: [
-        "Everything in Starter, plus:",
-        "24/7 AI Receptionist (Inbound Front Desk & FAQs)",
-        "Voice AI phone calls triage & appointment booking",
-        "Full AI WhatsApp conversations & conversational booking",
-        "Missed-call recovery (automated call-to-text in < 10s)",
-        "Full 2-way CRM sync (HubSpot, GoHighLevel, Pipedrive)",
-        "Slack & team alerts with call audio transcripts",
-      ],
-    },
-    scale: {
-      tagline: "For complete autonomous revenue engine with dormant lead reactivation",
-      features: [
-        "Everything in Growth, plus:",
-        "AI Lead Reactivation (wakes dormant CRM leads without ad spend)",
-        "AI Conversation Insights (objection & market trend mining)",
-        "AI Conversion Optimisation (monthly feedback loop tuning)",
-        "Omnichannel capture across all digital & phone channels",
-        "Custom multi-rep round-robin calendar routing",
-        "Dedicated systems architect & priority SLA",
       ],
     },
   },
 };
 
-function AIGrowthSystemsPackages({
+export function AIGrowthSystemsPackages({
   onSelectPkg,
 }: {
   onSelectPkg: (name: string, market: string) => void;
 }) {
   const [market, setMarket] = useState<"india" | "intl">("india");
-  const [selectedIndustry, setSelectedIndustry] = useState<IndustryType>("Dental & Healthcare");
+  const [selectedIndustry, setSelectedIndustry] = useState<IndustryType>("All Industries");
   const [mobilePlanTab, setMobilePlanTab] = useState<"starter" | "growth" | "scale">("growth");
   const isIntl = market === "intl";
   const indData = INDUSTRY_DATA[selectedIndustry];
@@ -1878,12 +1866,13 @@ function AIGrowthSystemsPackages({
     name: "Starter — AI Funnel & Booking",
     badge: "Starter",
     systemNumber: "01",
+    bestFor: "Best for automating web enquiry capture & calendar booking",
     tagline: indData.starter.tagline,
     popular: false,
     indiaSetup: "₹35,000",
     indiaMonthly: "₹6,999/mo",
     intlSetup: "$1,500",
-    intlMonthly: "$299/mo",
+    intlMonthly: "$199/mo",
     cta: "Get Started",
     features: indData.starter.features,
   };
@@ -1893,6 +1882,7 @@ function AIGrowthSystemsPackages({
     name: "Growth — AI Funnel + AI Receptionist",
     badge: "Growth",
     systemNumber: "02",
+    bestFor: "Best for 24/7 AI Voice & 2-way WhatsApp front desk",
     tagline: indData.growth.tagline,
     popular: true,
     indiaSetup: "₹55,000",
@@ -1908,6 +1898,7 @@ function AIGrowthSystemsPackages({
     name: "Scale — AI Growth Intelligence",
     badge: "Scale",
     systemNumber: "03",
+    bestFor: "Best for reactivation, insights & multi-rep routing",
     tagline: indData.scale.tagline,
     popular: false,
     indiaSetup: "₹90,000",
@@ -2082,10 +2073,15 @@ function AIGrowthSystemsPackages({
         </div>
 
         {/* Industry Selector */}
-        <div className="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <span className="text-[11px] font-mono uppercase tracking-widest text-slate-500 font-semibold shrink-0">
-            Industry Context
-          </span>
+        <div className="mb-8 sm:mb-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <span className="text-[11px] font-mono uppercase tracking-widest text-slate-500 font-semibold block">
+              Adaptable Across Industries
+            </span>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Select an industry example to preview tailored workflows — or keep All Industries.
+            </p>
+          </div>
           <div className="flex sm:flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar overscroll-x-contain pb-1 sm:pb-0">
             {INDUSTRIES.map((ind) => {
               const isSelected = selectedIndustry === ind;
@@ -2126,21 +2122,31 @@ function AIGrowthSystemsPackages({
               <p className="mt-2 text-xs text-slate-600 min-h-[36px] leading-relaxed transition-all duration-300">
                 {starter.tagline}
               </p>
+              <p className="mt-2 text-[11px] font-medium text-purple-700 bg-purple-50/80 border border-purple-100 rounded-lg px-2.5 py-1.5">
+                {starter.bestFor}
+              </p>
 
-              <div className="mt-6 pt-6 border-t border-slate-100">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-mono tracking-tight">
+              <div className="mt-5 p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-2.5">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 font-semibold">
+                    One-time Setup
+                  </span>
+                  <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-mono tracking-tight">
                     {isIntl ? starter.intlSetup : starter.indiaSetup}
                   </span>
-                  <span className="text-xs text-slate-400 font-medium">setup fee</span>
                 </div>
-                <div className="mt-1 text-xs sm:text-sm font-semibold text-purple-700 font-mono">
-                  + {isIntl ? starter.intlMonthly : starter.indiaMonthly} monthly subscription
+                <div className="pt-2 border-t border-slate-200/70 flex items-baseline justify-between gap-2">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-purple-700 font-semibold">
+                    Monthly Subscription
+                  </span>
+                  <span className="text-sm sm:text-base font-bold text-purple-700 font-mono">
+                    {isIntl ? starter.intlMonthly : starter.indiaMonthly}
+                  </span>
                 </div>
               </div>
 
-              <div className="mt-6 pt-6 border-t border-slate-100 space-y-3">
-                {starter.features.slice(0, 4).map((feat, i) => (
+              <div className="mt-6 pt-5 border-t border-slate-100 space-y-2.5">
+                {starter.features.map((feat, i) => (
                   <div key={i} className="flex items-start gap-2.5 text-xs text-slate-700">
                     <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                     <span className="leading-snug">{feat}</span>
@@ -2180,28 +2186,37 @@ function AIGrowthSystemsPackages({
               <p className="mt-2 text-xs text-slate-600 min-h-[36px] leading-relaxed transition-all duration-300">
                 {growth.tagline}
               </p>
+              <p className="mt-2 text-[11px] font-medium text-purple-900 bg-purple-100/70 border border-purple-200/80 rounded-lg px-2.5 py-1.5">
+                {growth.bestFor}
+              </p>
 
-              <div className="mt-6 pt-6 border-t border-slate-100">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-mono tracking-tight">
+              <div className="mt-5 p-4 rounded-2xl bg-purple-50/70 border border-purple-200/80 space-y-2.5">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-slate-600 font-semibold">
+                    One-time Setup
+                  </span>
+                  <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-mono tracking-tight">
                     {isIntl ? growth.intlSetup : growth.indiaSetup}
                   </span>
-                  <span className="text-xs text-slate-400 font-medium">setup fee</span>
                 </div>
-                <div className="mt-1 text-xs sm:text-sm font-semibold text-purple-700 font-mono">
-                  + {isIntl ? growth.intlMonthly : growth.indiaMonthly} monthly subscription
+                <div className="pt-2 border-t border-purple-200/60 flex items-baseline justify-between gap-2">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-purple-800 font-semibold">
+                    Monthly Subscription
+                  </span>
+                  <span className="text-sm sm:text-base font-bold text-purple-700 font-mono">
+                    {isIntl ? growth.intlMonthly : growth.indiaMonthly}
+                  </span>
                 </div>
               </div>
 
-              <div className="mt-6 pt-6 border-t border-slate-100">
+              <div className="mt-6 pt-5 border-t border-slate-100">
                 <div className="mb-3 px-3 py-1.5 rounded-xl bg-purple-100/70 border border-purple-200/70 text-[11px] font-mono font-bold text-purple-900 flex items-center gap-1.5">
                   <span className="text-purple-600">★</span>
                   <span>Everything in Starter, plus:</span>
                 </div>
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   {growth.features
                     .filter((f) => !f.toLowerCase().includes("everything in starter"))
-                    .slice(0, 4)
                     .map((feat, i) => (
                       <div key={i} className="flex items-start gap-2.5 text-xs text-slate-800">
                         <Check className="w-4 h-4 text-purple-600 shrink-0 mt-0.5" />
@@ -2237,28 +2252,37 @@ function AIGrowthSystemsPackages({
               <p className="mt-2 text-xs text-slate-600 min-h-[36px] leading-relaxed transition-all duration-300">
                 {scale.tagline}
               </p>
+              <p className="mt-2 text-[11px] font-medium text-slate-700 bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5">
+                {scale.bestFor}
+              </p>
 
-              <div className="mt-6 pt-6 border-t border-slate-100">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-mono tracking-tight">
+              <div className="mt-5 p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-2.5">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 font-semibold">
+                    One-time Setup
+                  </span>
+                  <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-mono tracking-tight">
                     {isIntl ? scale.intlSetup : scale.indiaSetup}
                   </span>
-                  <span className="text-xs text-slate-400 font-medium">setup fee</span>
                 </div>
-                <div className="mt-1 text-sm font-semibold text-purple-700 font-mono">
-                  + {isIntl ? scale.intlMonthly : scale.indiaMonthly} monthly subscription
+                <div className="pt-2 border-t border-slate-200/70 flex items-baseline justify-between gap-2">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-purple-700 font-semibold">
+                    Monthly Subscription
+                  </span>
+                  <span className="text-sm sm:text-base font-bold text-purple-700 font-mono">
+                    {isIntl ? scale.intlMonthly : scale.indiaMonthly}
+                  </span>
                 </div>
               </div>
 
-              <div className="mt-6 pt-6 border-t border-slate-100">
+              <div className="mt-6 pt-5 border-t border-slate-100">
                 <div className="mb-3 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-[11px] font-mono font-bold text-slate-800 flex items-center gap-1.5">
                   <span className="text-slate-600">★</span>
                   <span>Everything in Growth, plus:</span>
                 </div>
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   {scale.features
                     .filter((f) => !f.toLowerCase().includes("everything in growth"))
-                    .slice(0, 4)
                     .map((feat, i) => (
                       <div key={i} className="flex items-start gap-2.5 text-xs text-slate-800">
                         <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
@@ -2334,20 +2358,34 @@ function AIGrowthSystemsPackages({
           </div>
 
           {/* Active Mobile Plan Summary Card */}
-          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 mb-4">
-            <div className="flex items-center justify-between mb-1">
+          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 mb-4 space-y-2">
+            <div className="flex items-center justify-between">
               <span className="text-xs font-mono uppercase text-purple-700 font-bold">
                 {activeMobilePkg.badge}
               </span>
-              <span className="text-xs font-bold font-mono text-slate-900">
-                {isIntl ? activeMobilePkg.intlSetup : activeMobilePkg.indiaSetup}
+              <span className="text-[11px] font-mono text-slate-500">
+                {isIntl ? "USD ($)" : "INR (₹)"}
               </span>
             </div>
             <h3 className="text-sm font-bold text-slate-900">
               {activeMobilePkg.name}
             </h3>
-            <div className="text-xs font-mono text-purple-700 mt-0.5">
-              + {isIntl ? activeMobilePkg.intlMonthly : activeMobilePkg.indiaMonthly}
+            <p className="text-[11px] text-slate-600 leading-snug">
+              {activeMobilePkg.bestFor}
+            </p>
+            <div className="pt-2 border-t border-slate-200/80 grid grid-cols-2 gap-2 text-xs">
+              <div>
+                <span className="text-[10px] font-mono uppercase text-slate-500 block">Setup Fee</span>
+                <span className="font-bold font-mono text-slate-900">
+                  {isIntl ? activeMobilePkg.intlSetup : activeMobilePkg.indiaSetup}
+                </span>
+              </div>
+              <div className="text-right">
+                <span className="text-[10px] font-mono uppercase text-purple-700 block">Monthly</span>
+                <span className="font-bold font-mono text-purple-700">
+                  {isIntl ? activeMobilePkg.intlMonthly : activeMobilePkg.indiaMonthly}
+                </span>
+              </div>
             </div>
           </div>
 
@@ -2422,8 +2460,16 @@ function AIGrowthSystemsPackages({
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50/70">
-                  <th className="py-4 px-6 font-bold text-slate-800 w-[38%]">Feature</th>
-                  <th className="py-4 px-4 font-bold text-slate-800 text-center w-[20%]">Starter</th>
+                  <th className="py-4 px-6 font-bold text-slate-800 w-[38%]">
+                    <span className="block">Feature</span>
+                    <span className="text-[11px] font-normal text-slate-500">Setup + Monthly shown per tier</span>
+                  </th>
+                  <th className="py-4 px-4 font-bold text-slate-800 text-center w-[20%]">
+                    <span className="block">Starter</span>
+                    <span className="block text-[11px] font-mono font-semibold text-slate-600 mt-0.5">
+                      {isIntl ? starter.intlSetup : starter.indiaSetup} + {isIntl ? starter.intlMonthly : starter.indiaMonthly}
+                    </span>
+                  </th>
                   <th className="py-4 px-4 font-bold text-purple-950 bg-purple-100/40 text-center w-[22%] border-x border-purple-200/60">
                     <div className="inline-flex items-center justify-center gap-1.5">
                       <span>Growth</span>
@@ -2431,8 +2477,16 @@ function AIGrowthSystemsPackages({
                         Popular
                       </span>
                     </div>
+                    <span className="block text-[11px] font-mono font-semibold text-purple-800 mt-0.5">
+                      {isIntl ? growth.intlSetup : growth.indiaSetup} + {isIntl ? growth.intlMonthly : growth.indiaMonthly}
+                    </span>
                   </th>
-                  <th className="py-4 px-4 font-bold text-slate-800 text-center w-[20%]">Scale</th>
+                  <th className="py-4 px-4 font-bold text-slate-800 text-center w-[20%]">
+                    <span className="block">Scale</span>
+                    <span className="block text-[11px] font-mono font-semibold text-slate-600 mt-0.5">
+                      {isIntl ? scale.intlSetup : scale.indiaSetup} + {isIntl ? scale.intlMonthly : scale.indiaMonthly}
+                    </span>
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -2499,6 +2553,56 @@ function AIGrowthSystemsPackages({
                 })}
               </tbody>
             </table>
+          </div>
+        </div>
+
+        {/* =========================================================================
+            PRICING CLARITY: BOOKING/CALENDAR, THIRD-PARTY USAGE & CONSULTATION CTA
+            ========================================================================= */}
+        <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="rounded-2xl p-5 sm:p-6 bg-white border border-slate-200/90 shadow-2xs">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-purple-700 block mb-1.5">
+              Booking &amp; Calendar Sync
+            </span>
+            <h3 className="font-display text-base font-bold text-slate-900 mb-2">
+              Real-time Calendar Integration
+            </h3>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Connects directly to Cal.com, Google Calendar, Calendly, or your CRM calendar. Qualified leads see live availability, receive automated WhatsApp/email reminders, and can reschedule in one click — with multi-rep round-robin routing on Scale.
+            </p>
+          </div>
+
+          <div className="rounded-2xl p-5 sm:p-6 bg-white border border-slate-200/90 shadow-2xs">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-purple-700 block mb-1.5">
+              Optional Integrations &amp; Usage
+            </span>
+            <h3 className="font-display text-base font-bold text-slate-900 mb-2">
+              Transparent Third-Party Charges
+            </h3>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Buildicy fees cover architecture, deployment, monitoring, and ongoing tuning. Direct third-party usage (WhatsApp Business API conversation fees, Voice AI telephony/LLM usage, or paid CRM seats) is billed to your own accounts at actuals with zero markup.
+            </p>
+          </div>
+
+          <div className="rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-purple-900 via-purple-800 to-indigo-900 text-white border border-purple-500/40 shadow-md flex flex-col justify-between">
+            <div>
+              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-purple-200 block mb-1.5">
+                Free 30-Min Consultation
+              </span>
+              <h3 className="font-display text-base font-bold text-white mb-2">
+                Not sure which tier fits your volume?
+              </h3>
+              <p className="text-xs text-purple-100/90 leading-relaxed mb-4">
+                Book a free AI Growth Audit. We&apos;ll map where leads are leaking, confirm optional integrations, and recommend the right package.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onSelectPkg(growth.name, market)}
+              className="w-full py-2.5 px-4 rounded-xl bg-white text-purple-900 hover:bg-purple-50 font-semibold text-xs transition-colors cursor-pointer shadow-sm"
+            >
+              Book Free Consultation →
+            </button>
           </div>
         </div>
       </div>
@@ -2876,55 +2980,7 @@ function DeploymentProtocol({ onOpenAudit }: { onOpenAudit: () => void }) {
    (Exactly matching user's requested single-industry high-impact format)
    ========================================================================= */
 
-function RealEstateProofOfImpact({ onOpenAudit }: { onOpenAudit: () => void }) {
-  const testimonials = [
-    {
-      quote: "We went from replying to leads the next morning to under 20 seconds. First month — 14 extra viewings, zero new hires.",
-      author: "Marcus Vance",
-      role: "Managing Director",
-      company: "Prime Realty Partners",
-      metric: "+14 Viewings/Mo",
-      initials: "MV",
-      color: "bg-purple-100 text-purple-700",
-    },
-    {
-      quote: "Every call on our calendar is now pre-qualified. Our closers stopped wasting time on tire-kickers the week we went live.",
-      author: "Elena Rostova",
-      role: "Head of Operations",
-      company: "Prestige Advisory Group",
-      metric: "100% ICP Qualified",
-      initials: "ER",
-      color: "bg-blue-100 text-blue-700",
-    },
-    {
-      quote: "Missed calls used to just disappear. Now they get a WhatsApp follow-up in seconds and half of them book a slot.",
-      author: "Arjun Mehta",
-      role: "Founder",
-      company: "Elevate Clinics",
-      metric: "−60% Missed Leads",
-      initials: "AM",
-      color: "bg-emerald-100 text-emerald-700",
-    },
-    {
-      quote: "The AI handled 300+ WhatsApp enquiries in our first campaign week. We only touched the ones that were ready to sign.",
-      author: "Sarah Jenkins",
-      role: "VP Sales",
-      company: "Elevate Growth Partners",
-      metric: "300+ Leads Handled",
-      initials: "SJ",
-      color: "bg-amber-100 text-amber-700",
-    },
-    {
-      quote: "Setup took 11 days. The system was live before I expected it. Response time went from hours to under a minute.",
-      author: "Rohan Pillai",
-      role: "CEO",
-      company: "NestFinder Realty",
-      metric: "11-Day Go-Live",
-      initials: "RP",
-      color: "bg-rose-100 text-rose-700",
-    },
-  ];
-
+export function RealEstateProofOfImpact({ onOpenAudit }: { onOpenAudit: () => void }) {
   return (
     <section
       id="proof"
@@ -2933,12 +2989,12 @@ function RealEstateProofOfImpact({ onOpenAudit }: { onOpenAudit: () => void }) {
       <div className="mx-auto max-w-[1380px]">
         {/* Header - Clean, Minimalist, Punchy */}
         <div className="reveal-left max-w-2xl mb-10">
-          <span className="font-mono text-xs font-bold uppercase tracking-widest text-purple-700 block mb-2">Named Case Study & Impact</span>
+          <span className="font-mono text-xs font-bold uppercase tracking-widest text-purple-700 block mb-2">System Impact &amp; Recovery</span>
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.12]">
             Before vs. After Buildicy.
           </h2>
           <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
-            In this client engagement, automated recovery produced 14 additional qualified viewings per month.
+            How automated lead capture, qualification, and follow-up recovery transform enquiry-to-booking conversion.
           </p>
         </div>
 
@@ -3020,9 +3076,6 @@ function RealEstateProofOfImpact({ onOpenAudit }: { onOpenAudit: () => void }) {
             </div>
           </div>
         </div>
-
-        {/* Testimonials Marquee */}
-        <TestimonialsMarquee testimonials={testimonials} />
       </div>
     </section>
   );
@@ -3111,64 +3164,6 @@ function BuildicyStudioSection({ onOpenAudit }: { onOpenAudit: () => void }) {
 /* =========================================================================
    MINIMALIST FAQ (Concise Answers)
    ========================================================================= */
-
-const StarIcon = () => (
-  <svg className="w-3.5 h-3.5 fill-amber-400" viewBox="0 0 20 20">
-    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-  </svg>
-);
-
-function TestimonialsMarquee({ testimonials }: { testimonials: { quote: string; author: string; role: string; company: string; metric: string; initials: string; color: string }[] }) {
-  const extended = [...testimonials, ...testimonials, ...testimonials];
-  return (
-    <div className="mt-10 pt-8 border-t border-slate-200 overflow-hidden">
-      <div className="mb-6 flex items-center justify-between">
-        <div>
-          <span className="text-xs font-mono font-bold uppercase tracking-widest text-purple-700 block mb-1">Client Words</span>
-          <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-900">What partners say.</h3>
-        </div>
-        <div className="hidden sm:flex items-center gap-1">
-          {[...Array(5)].map((_, i) => <StarIcon key={i} />)}
-          <span className="text-xs font-mono text-slate-500 ml-1.5">5.0</span>
-        </div>
-      </div>
-      <div className="relative">
-        <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-[#faf8f5] to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[#faf8f5] to-transparent z-10 pointer-events-none" />
-        <div className="flex gap-4 animate-marquee hover:[animation-play-state:paused]" style={{ width: "max-content" }}>
-          {extended.map((t, idx) => (
-            <div key={idx} className="w-[300px] shrink-0 rounded-2xl p-5 bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:border-purple-200 transition-all duration-200 flex flex-col gap-4">
-              {/* Top: avatar + name + stars */}
-              <div className="flex items-center gap-3">
-                <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm shrink-0 ${t.color}`}>
-                  {t.initials}
-                </div>
-                <div className="min-w-0">
-                  <div className="text-sm font-semibold text-slate-900 truncate">{t.author}</div>
-                  <div className="text-[11px] text-slate-400 truncate">{t.role} · {t.company}</div>
-                </div>
-              </div>
-              {/* Stars */}
-              <div className="flex items-center gap-0.5">
-                {[...Array(5)].map((_, i) => <StarIcon key={i} />)}
-              </div>
-              {/* Quote */}
-              <p className="text-sm text-slate-700 leading-relaxed flex-1">
-                &ldquo;{t.quote}&rdquo;
-              </p>
-              {/* Metric badge */}
-              <div className="pt-3 border-t border-slate-100">
-                <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
-                  ✓ {t.metric}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function MinimalistFAQ({ onOpenAudit }: { onOpenAudit: () => void }) {
   const [openIdx, setOpenIdx] = useState<number | null>(null);
