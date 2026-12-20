@@ -64,24 +64,31 @@ export function FoundersPage() {
 
                 {/* Pure Borderless Transparent-Blended Portrait */}
                 <div className="relative w-full flex items-center justify-center overflow-hidden py-2">
-                  <img
-                    ref={portraitRef}
-                    src="/The Founders_ Buildicy Sunset Portrait.png"
-                    alt="The Founders — Buildicy Sunset Portrait (Prajwal N and Mayur P)"
-                    onLoad={() => setPortraitLoaded(true)}
-                    onError={() => setPortraitLoaded(true)}
-                    className={`w-full max-w-3xl max-h-[560px] object-contain rounded-3xl transition-all duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      portraitRevealed
-                        ? "scale-100 opacity-100"
-                        : "scale-105 blur-md saturate-75 opacity-0"
-                    }`}
-                    style={{
-                      maskImage:
-                        "radial-gradient(ellipse 98% 96% at 50% 50%, black 88%, transparent 100%)",
-                      WebkitMaskImage:
-                        "radial-gradient(ellipse 98% 96% at 50% 50%, black 88%, transparent 100%)",
-                    }}
-                  />
+                  <picture className="w-full flex items-center justify-center">
+                    <source srcSet="/The Founders_ Buildicy Sunset Portrait.webp" type="image/webp" />
+                    <img
+                      ref={portraitRef}
+                      src="/The Founders_ Buildicy Sunset Portrait.png"
+                      alt="The Founders — Buildicy Sunset Portrait (Prajwal N and Mayur P)"
+                      width={1280}
+                      height={1037}
+                      decoding="async"
+                      fetchPriority="high"
+                      onLoad={() => setPortraitLoaded(true)}
+                      onError={() => setPortraitLoaded(true)}
+                      className={`w-full max-w-3xl max-h-[560px] object-contain rounded-3xl transition-all duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        portraitRevealed
+                          ? "scale-100 opacity-100"
+                          : "scale-105 blur-md saturate-75 opacity-0"
+                      }`}
+                      style={{
+                        maskImage:
+                          "radial-gradient(ellipse 98% 96% at 50% 50%, black 88%, transparent 100%)",
+                        WebkitMaskImage:
+                          "radial-gradient(ellipse 98% 96% at 50% 50%, black 88%, transparent 100%)",
+                      }}
+                    />
+                  </picture>
 
                   {/* Diagonal Sheen Sweep */}
                   {portraitRevealed && (
@@ -183,6 +190,10 @@ export function FoundersPage() {
                   <img
                     src="/prajwal-avatar.png"
                     alt="Prajwal N — Buildicy CEO & Founder"
+                    width={64}
+                    height={64}
+                    loading="lazy"
+                    decoding="async"
                     className="w-16 h-16 rounded-2xl object-cover object-top transition-transform duration-300 group-hover:scale-105"
                   />
                   <div className="flex items-center gap-3 pt-1">
@@ -226,6 +237,10 @@ export function FoundersPage() {
                   <img
                     src="/mayur-avatar.png"
                     alt="Mayur P — Buildicy CTO & Co-founder"
+                    width={64}
+                    height={64}
+                    loading="lazy"
+                    decoding="async"
                     className="w-16 h-16 rounded-2xl object-cover object-top transition-transform duration-300 group-hover:scale-105"
                   />
                   <div className="flex items-center gap-3 pt-1">
@@ -297,6 +312,10 @@ export function FoundersPage() {
                 <img
                   src="/logo.png"
                   alt="Buildicy Logo"
+                  width={48}
+                  height={48}
+                  loading="lazy"
+                  decoding="async"
                   className="h-10 md:h-12 w-auto object-contain filter drop-shadow-[0_0_20px_rgba(168,85,247,0.35)]"
                 />
                 <div className="flex flex-col">

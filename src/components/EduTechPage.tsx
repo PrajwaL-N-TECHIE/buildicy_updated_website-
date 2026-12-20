@@ -55,7 +55,7 @@ const CORE_OFFERINGS: OfferingItem[] = [
       "End-of-semester live product showcase",
     ],
     outcome: "Graduates leave with deployed repositories instead of static slide decks.",
-    image: "/edutech/IMG_0171.jpg",
+    image: "/edutech/IMG_0171-thumb.webp",
   },
   {
     id: "ai-genai-workshops",
@@ -71,7 +71,7 @@ const CORE_OFFERINGS: OfferingItem[] = [
       "Live build-along with Buildicy engineers",
     ],
     outcome: "Every participant ships a working AI micro-application before the session ends.",
-    image: "/edutech/IMG_0200.jpg",
+    image: "/edutech/IMG_0200-thumb.webp",
   },
   {
     id: "fullstack-engineering",
@@ -87,7 +87,7 @@ const CORE_OFFERINGS: OfferingItem[] = [
       "Cloud hosting, CI/CD & observability basics",
     ],
     outcome: "Bridges the gap between academic syntax and production-grade software.",
-    image: "/edutech/IMG_0202.jpg",
+    image: "/edutech/IMG_0202-thumb.webp",
   },
   {
     id: "ai-agents",
@@ -103,7 +103,7 @@ const CORE_OFFERINGS: OfferingItem[] = [
       "Evaluation, guardrails & latency tuning",
     ],
     outcome: "Prepares students for the next wave of AI-native engineering roles.",
-    image: "/edutech/IMG_9821.jpg",
+    image: "/edutech/IMG_9821-thumb.webp",
   },
   {
     id: "hackathons",
@@ -119,7 +119,7 @@ const CORE_OFFERINGS: OfferingItem[] = [
       "Demo day evaluation & winner fast-tracking",
     ],
     outcome: "Turns campus auditoriums into rapid prototyping studios.",
-    image: "/edutech/IMG_9837.jpg",
+    image: "/edutech/IMG_9837-thumb.webp",
   },
   {
     id: "project-mentorship",
@@ -135,7 +135,7 @@ const CORE_OFFERINGS: OfferingItem[] = [
       "Demo-ready storytelling & documentation",
     ],
     outcome: "Elevates student capstones into portfolio-grade case studies.",
-    image: "/edutech/IMG_9847.jpg",
+    image: "/edutech/IMG_9847-thumb.webp",
   },
   {
     id: "internships-talent",
@@ -151,7 +151,7 @@ const CORE_OFFERINGS: OfferingItem[] = [
       "Direct technical interview readiness",
     ],
     outcome: "Creates a merit-first bridge from campus classrooms to industry teams.",
-    image: "/edutech/79d48e9a-b527-4020-a5bb-2d5629d89fc5.jpg",
+    image: "/edutech/79d48e9a-b527-4020-a5bb-2d5629d89fc5-thumb.webp",
   },
 ];
 
@@ -179,70 +179,70 @@ const TECH_MARQUEE_ROW_2 = [
 
 const HERO_SLIDES = [
   {
-    src: "/edutech/IMG_9529.jpg",
+    src: "/edutech/IMG_9529.webp",
     alt: "Buildicy mentors guiding student teams in a hands-on campus session",
   },
   {
-    src: "/edutech/IMG_0200.jpg",
+    src: "/edutech/IMG_0200.webp",
     alt: "Students building real-world AI and software applications during a Buildicy EduTech workshop",
   },
   {
-    src: "/edutech/IMG_0171.jpg",
+    src: "/edutech/IMG_0171.webp",
     alt: "Engineering cohort collaborating during a Buildicy industry training sprint",
   },
   {
-    src: "/edutech/IMG_0202.jpg",
+    src: "/edutech/IMG_0202.webp",
     alt: "Full-stack coding lab at Kumaraguru Institute",
   },
   {
-    src: "/edutech/IMG_9837.jpg",
+    src: "/edutech/IMG_9837.webp",
     alt: "Student team presenting their project architecture on demo day",
   },
 ];
 
 const CAMPUS_GALLERY = [
   {
-    src: "/edutech/IMG_9529.jpg",
+    src: "/edutech/IMG_9529-thumb.webp",
     caption: "1-on-1 team mentoring & sprint review",
     tag: "Kumaraguru Institute",
   },
   {
-    src: "/edutech/IMG_0200.jpg",
+    src: "/edutech/IMG_0200-thumb.webp",
     caption: "Hands-on AI & full-stack lab session",
     tag: "Kumaraguru Institute",
   },
   {
-    src: "/edutech/IMG_0171.jpg",
+    src: "/edutech/IMG_0171-thumb.webp",
     caption: "Collaborative cohort sprint in progress",
     tag: "600+ Students",
   },
   {
-    src: "/edutech/IMG_9821.jpg",
+    src: "/edutech/IMG_9821-thumb.webp",
     caption: "Live engineering mentorship & Q&A",
     tag: "Industry Mentors",
   },
   {
-    src: "/edutech/IMG_9837.jpg",
+    src: "/edutech/IMG_9837-thumb.webp",
     caption: "Student team pitching live architecture",
     tag: "Demo Day",
   },
   {
-    src: "/edutech/IMG_0202.jpg",
+    src: "/edutech/IMG_0202-thumb.webp",
     caption: "Real-world software builds on laptops",
     tag: "Practical Labs",
   },
   {
-    src: "/edutech/IMG_9847.jpg",
+    src: "/edutech/IMG_9847-thumb.webp",
     caption: "Ideathon & capstone presentation",
     tag: "Innovation Challenge",
   },
   {
-    src: "/edutech/IMG_8750.jpg",
+    src: "/edutech/IMG_8750-thumb.webp",
     caption: "Interactive problem-solving workshop",
     tag: "Campus Cohort",
   },
   {
-    src: "/edutech/79d48e9a-b527-4020-a5bb-2d5629d89fc5.jpg",
+    src: "/edutech/79d48e9a-b527-4020-a5bb-2d5629d89fc5-thumb.webp",
     caption: "Team showcase & peer code review",
     tag: "Talent Pipeline",
   },
@@ -255,6 +255,7 @@ interface EditorialDispatch {
   readTime: string;
   title: string;
   excerpt: string;
+  thumb: string;
   image: string;
   body: string[];
   takeaways: string[];
@@ -269,7 +270,8 @@ const EDITORIAL_DISPATCHES: EditorialDispatch[] = [
     title: "How We Trained 600+ Students at Kumaraguru Institute to Ship Real Software",
     excerpt:
       "Moving beyond textbook syntax: how structured sprints, live debugging, and real problem statements turned classroom sessions into an engineering studio.",
-    image: "/edutech/IMG_0171.jpg",
+    thumb: "/edutech/IMG_0171-thumb.webp",
+    image: "/edutech/IMG_0171.webp",
     body: [
       "Traditional campus workshops often end with a slide deck and a certificate — leaving students unsure how real software is built, tested, and shipped in industry.",
       "Across our engagement with Kumaraguru Institute, Buildicy partnered with faculty and student coordinators to train 600+ students through hands-on, project-first cohorts.",
@@ -289,7 +291,8 @@ const EDITORIAL_DISPATCHES: EditorialDispatch[] = [
     title: "Teaching AI Agents & Generative AI Without the Hype",
     excerpt:
       "Why we focus on tool-calling, structured outputs, evaluation, and full-stack integration rather than surface-level prompt tricks.",
-    image: "/edutech/IMG_0200.jpg",
+    thumb: "/edutech/IMG_0200-thumb.webp",
+    image: "/edutech/IMG_0200.webp",
     body: [
       "Generative AI is reshaping every software engineering role, yet most campus curricula still treat AI as isolated theory or simple chat prompts.",
       "Our AI & GenAI workshops teach students how LLMs actually fit into production systems — from structured JSON outputs and API orchestration to building autonomous agents that solve real operational workflows.",
@@ -309,7 +312,8 @@ const EDITORIAL_DISPATCHES: EditorialDispatch[] = [
     title: "From Campus Hackathons to Production Internships",
     excerpt:
       "How ideathons and semester-long mentorship help institutions and industry identify high-agency builders early.",
-    image: "/edutech/IMG_9837.jpg",
+    thumb: "/edutech/IMG_9837-thumb.webp",
+    image: "/edutech/IMG_9837.webp",
     body: [
       "Resumes rarely capture how a student thinks under pressure, collaborates in a team, or debugs an unfamiliar codebase.",
       "Through Buildicy-mentored hackathons, ideathons, and 3–6 month semester cohorts, we observe students building real products end-to-end.",
@@ -340,11 +344,21 @@ export function EduTechPage() {
   const [activeOfferingId, setActiveOfferingId] = useState<string>(CORE_OFFERINGS[0].id);
   const [selectedDispatch, setSelectedDispatch] = useState<EditorialDispatch | null>(null);
   const [heroSlideIdx, setHeroSlideIdx] = useState(0);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [heroOffset, setHeroOffset] = useState(0);
+  const [loadedSlides, setLoadedSlides] = useState<number[]>([0]);
   const [trainedCount, setTrainedCount] = useState(600);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const heroParallaxRef = useRef<HTMLDivElement>(null);
   const statsRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+
+  // Preload next hero slide gently after initial paint and as slides advance
+  useEffect(() => {
+    const nextIdx = (heroSlideIdx + 1) % HERO_SLIDES.length;
+    const t = window.setTimeout(() => {
+      setLoadedSlides((prev) => (prev.includes(nextIdx) ? prev : [...prev, nextIdx]));
+    }, heroSlideIdx === 0 && loadedSlides.length === 1 ? 650 : 50);
+    return () => window.clearTimeout(t);
+  }, [heroSlideIdx, loadedSlides.length]);
 
   // Auto-advance hero image every 4.5s
   useEffect(() => {
@@ -354,7 +368,7 @@ export function EduTechPage() {
     return () => window.clearInterval(timer);
   }, []);
 
-  // Smooth scroll progress bar & subtle hero image parallax
+  // Zero-re-render GPU scroll progress bar & subtle hero image parallax
   useEffect(() => {
     let rafId = 0;
     const onScroll = () => {
@@ -364,8 +378,13 @@ export function EduTechPage() {
         const doc = document.documentElement;
         const scrollable = doc.scrollHeight - window.innerHeight;
         const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
-        setScrollProgress(progress);
-        setHeroOffset(Math.min(48, window.scrollY * 0.08));
+        if (progressBarRef.current) {
+          progressBarRef.current.style.transform = `scaleX(${progress})`;
+        }
+        if (heroParallaxRef.current) {
+          const offset = Math.min(48, window.scrollY * 0.08);
+          heroParallaxRef.current.style.transform = `translate3d(0, ${offset}px, 0) scale(1.06)`;
+        }
       });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -533,11 +552,12 @@ export function EduTechPage() {
       {/* Official Buildicy Fixed Header */}
       <Navbar onOpenAudit={() => setAuditModalOpen(true)} activeRoute="edutech" />
 
-      {/* Minimalist Scroll Progress Bar */}
+      {/* Minimalist GPU Scroll Progress Bar */}
       <div className="fixed inset-x-0 top-20 z-40 h-[2px] bg-slate-200/60 pointer-events-none">
         <div
-          className="h-full bg-purple-600 transition-[width] duration-150 ease-out"
-          style={{ width: `${Math.round(scrollProgress * 100)}%` }}
+          ref={progressBarRef}
+          className="h-full bg-purple-600 origin-left will-change-transform"
+          style={{ transform: "scaleX(0)" }}
         />
       </div>
 
@@ -565,8 +585,11 @@ export function EduTechPage() {
             {/* Above-the-fold Kumaraguru Official Tie-Up Pill */}
             <div className="inline-flex items-center gap-4 self-start lg:self-end rounded-2xl border border-slate-200 bg-white px-4 py-3 shrink-0">
               <img
-                src="/edutech/kumaraguru-kct.png"
+                src="/edutech/kumaraguru-kct.webp"
                 alt="Kumaraguru College of Technology"
+                width={165}
+                height={44}
+                decoding="async"
                 className="h-10 sm:h-11 w-auto object-contain"
               />
               <div className="border-l border-slate-200 pl-3.5 text-left">
@@ -583,17 +606,31 @@ export function EduTechPage() {
           {/* Clean Numbered Hero Feature Card (01/08) with Auto-Changing Slides */}
           <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 group">
             <div className="relative aspect-[16/10] sm:aspect-[16/8] lg:aspect-[16/7] w-full overflow-hidden">
-              {HERO_SLIDES.map((slide, idx) => (
-                <img
-                  key={slide.src}
-                  src={slide.src}
-                  alt={slide.alt}
-                  style={{ transform: `translate3d(0, ${heroOffset}px, 0) scale(1.06)` }}
-                  className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-in-out brightness-[0.72] will-change-transform ${
-                    idx === heroSlideIdx ? "opacity-100" : "opacity-0 pointer-events-none"
-                  }`}
-                />
-              ))}
+              <div
+                ref={heroParallaxRef}
+                className="absolute inset-0 will-change-transform"
+                style={{ transform: "translate3d(0, 0px, 0) scale(1.06)" }}
+              >
+                {HERO_SLIDES.map((slide, idx) => {
+                  const shouldRender = idx === heroSlideIdx || loadedSlides.includes(idx);
+                  if (!shouldRender) return null;
+                  return (
+                    <img
+                      key={slide.src}
+                      src={slide.src}
+                      alt={slide.alt}
+                      width={1440}
+                      height={1080}
+                      loading={idx === 0 ? "eager" : "lazy"}
+                      decoding="async"
+                      fetchPriority={idx === 0 ? "high" : "low"}
+                      className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-in-out brightness-[0.72] ${
+                        idx === heroSlideIdx ? "opacity-100" : "opacity-0 pointer-events-none"
+                      }`}
+                    />
+                  );
+                })}
+              </div>
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent" />
 
               {/* Top-left Issue Counter & Top-right Slide Dots */}
@@ -608,7 +645,12 @@ export function EduTechPage() {
                     key={slide.src}
                     type="button"
                     aria-label={`Show hero photo ${idx + 1}`}
-                    onClick={() => setHeroSlideIdx(idx)}
+                    onClick={() => {
+                      if (!loadedSlides.includes(idx)) {
+                        setLoadedSlides((prev) => [...prev, idx]);
+                      }
+                      setHeroSlideIdx(idx);
+                    }}
                     className={`h-2 rounded-full transition-all cursor-pointer ${
                       idx === heroSlideIdx
                         ? "w-6 bg-white"
@@ -654,7 +696,7 @@ export function EduTechPage() {
         {/* ============================================================
             2. IMPACT: 600+ STUDENTS TRAINED AT KUMARAGURU INSTITUTE
            ============================================================ */}
-        <section className="border-t border-slate-200 bg-white py-16 sm:py-24">
+        <section className="section-perf border-t border-slate-200 bg-white py-16 sm:py-24">
           <div className="mx-auto max-w-[1320px] px-5 sm:px-8 md:px-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14 reveal">
               <div className="lg:col-span-7">
@@ -680,14 +722,22 @@ export function EduTechPage() {
                   <img
                     src="/logo.png"
                     alt="Buildicy"
+                    width={40}
+                    height={36}
+                    loading="lazy"
+                    decoding="async"
                     className="h-8 sm:h-9 w-auto object-contain"
                   />
                   <span className="font-display text-lg font-bold text-slate-900">Buildicy</span>
                 </div>
                 <span className="font-mono text-sm text-slate-400">×</span>
                 <img
-                  src="/edutech/kumaraguru-kct.png"
+                  src="/edutech/kumaraguru-kct.webp"
                   alt="Kumaraguru College of Technology"
+                  width={209}
+                  height={56}
+                  loading="lazy"
+                  decoding="async"
                   className="h-11 sm:h-14 w-auto object-contain"
                 />
               </div>
@@ -751,7 +801,10 @@ export function EduTechPage() {
                     <img
                       src={item.src}
                       alt={item.caption}
+                      width={720}
+                      height={540}
                       loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
@@ -770,7 +823,7 @@ export function EduTechPage() {
         {/* ============================================================
             3. MINIMALIST TECHNOLOGY MARQUEE
            ============================================================ */}
-        <section className="py-12 sm:py-16 border-y border-slate-200 bg-[#faf8f5] overflow-hidden">
+        <section className="section-perf py-12 sm:py-16 border-y border-slate-200 bg-[#faf8f5] overflow-hidden">
           <div className="mx-auto max-w-[1320px] px-5 sm:px-8 md:px-10 mb-6 flex items-center justify-between">
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-purple-600">
               03 / Technologies We Teach
@@ -824,7 +877,7 @@ export function EduTechPage() {
            ============================================================ */}
         <section
           id="offerings"
-          className="mx-auto max-w-[1320px] px-5 sm:px-8 md:px-10 py-20 sm:py-28"
+          className="section-perf mx-auto max-w-[1320px] px-5 sm:px-8 md:px-10 py-20 sm:py-28"
         >
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
             <div>
@@ -893,6 +946,10 @@ export function EduTechPage() {
                   <img
                     src={activeOffering.image}
                     alt={activeOffering.title}
+                    width={720}
+                    height={450}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-all duration-500"
                   />
                 </div>
@@ -945,15 +1002,19 @@ export function EduTechPage() {
         {/* ============================================================
             5. ALTERNATING EDITORIAL SPREADS (CRECONTENT STYLE, LIGHT)
            ============================================================ */}
-        <section className="border-t border-slate-200 bg-white py-20 sm:py-28">
+        <section className="section-perf border-t border-slate-200 bg-white py-20 sm:py-28">
           <div className="mx-auto max-w-[1320px] px-5 sm:px-8 md:px-10 space-y-24 sm:space-y-32">
             {/* Spread 05: Industry-Oriented Learning */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
               <div className="lg:col-span-6 reveal-left">
                 <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
                   <img
-                    src="/edutech/IMG_0202.jpg"
+                    src="/edutech/IMG_0202-thumb.webp"
                     alt="Students coding and building full-stack projects during Buildicy practical lab"
+                    width={720}
+                    height={540}
+                    loading="lazy"
+                    decoding="async"
                     className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
                   />
                 </div>
@@ -1047,8 +1108,12 @@ export function EduTechPage() {
               <div className="lg:col-span-6 order-1 lg:order-2 reveal-right">
                 <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
                   <img
-                    src="/edutech/IMG_9821.jpg"
+                    src="/edutech/IMG_9821-thumb.webp"
                     alt="Buildicy mentor engaging directly with engineering students in a classroom workshop"
+                    width={540}
+                    height={720}
+                    loading="lazy"
+                    decoding="async"
                     className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
                   />
                 </div>
@@ -1060,8 +1125,12 @@ export function EduTechPage() {
               <div className="lg:col-span-6 reveal-left">
                 <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
                   <img
-                    src="/edutech/IMG_9847.jpg"
+                    src="/edutech/IMG_9847-thumb.webp"
                     alt="Student engineering team presenting their project on stage"
+                    width={720}
+                    height={540}
+                    loading="lazy"
+                    decoding="async"
                     className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
                   />
                 </div>
@@ -1117,7 +1186,7 @@ export function EduTechPage() {
         {/* ============================================================
             6. EDITORIAL DISPATCHES ("BLOGS" SECTION — CRECONTENT STYLE)
            ============================================================ */}
-        <section className="border-t border-slate-200 bg-[#faf8f5] py-20 sm:py-28">
+        <section className="section-perf border-t border-slate-200 bg-[#faf8f5] py-20 sm:py-28">
           <div className="mx-auto max-w-[1320px] px-5 sm:px-8 md:px-10">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
               <div>
@@ -1149,9 +1218,12 @@ export function EduTechPage() {
                   <div>
                     <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
                       <img
-                        src={post.image}
+                        src={post.thumb}
                         alt={post.title}
+                        width={720}
+                        height={450}
                         loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                     </div>
@@ -1185,7 +1257,7 @@ export function EduTechPage() {
            ============================================================ */}
         <section
           id="partner-form"
-          className="border-t border-slate-200 bg-white py-20 sm:py-28"
+          className="section-perf border-t border-slate-200 bg-white py-20 sm:py-28"
         >
           <div className="mx-auto max-w-[1320px] px-5 sm:px-8 md:px-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -1442,6 +1514,7 @@ export function EduTechPage() {
               <img
                 src={selectedDispatch.image}
                 alt={selectedDispatch.title}
+                decoding="async"
                 className="h-full w-full object-cover"
               />
             </div>

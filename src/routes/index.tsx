@@ -2748,7 +2748,7 @@ interface FeaturedProject {
 const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     id: "growzo",
-    src: "/thumbnails/growzo.jpg",
+    src: "/thumbnails/growzo.webp",
     alt: "GrowZO AI Voice Agent",
     title: "GrowZO",
     subtitle: "AI Voice & Cold Calling Agent",
@@ -2760,7 +2760,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     id: "bizbrain",
-    src: "/thumbnails/bizbrain.jpg",
+    src: "/thumbnails/bizbrain.webp",
     alt: "BizBrain Autonomous CRM",
     title: "BizBrain",
     subtitle: "Autonomous Pipeline CRM",
@@ -2772,7 +2772,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     id: "markeee",
-    src: "/thumbnails/markeee.jpg",
+    src: "/thumbnails/markeee.webp",
     alt: "Markeee Lead Funnel",
     title: "Markeee",
     subtitle: "Inbound Lead Qualification Funnel",
@@ -2784,7 +2784,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     id: "clientsync-os",
-    src: "/thumbnails/clientsync-os.jpg",
+    src: "/thumbnails/clientsync-os.webp",
     alt: "ClientSync Operations OS",
     title: "ClientSync OS",
     subtitle: "Client Onboarding & Operations OS",
@@ -2796,7 +2796,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     id: "vibestay",
-    src: "/thumbnails/vibestay.jpg",
+    src: "/thumbnails/vibestay.webp",
     alt: "VibeStay Direct Booking Engine",
     title: "VibeStay",
     subtitle: "Direct Booking & Guest Engine",
@@ -2808,7 +2808,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     id: "tuition-os",
-    src: "/thumbnails/tuition-os.jpg",
+    src: "/thumbnails/tuition-os.webp",
     alt: "Tuition OS Academy System",
     title: "Tuition OS",
     subtitle: "Academy Operations & Inquiries System",

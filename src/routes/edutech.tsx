@@ -24,6 +24,7 @@ export const Route = createFileRoute("/edutech")({
       { property: "og:url", content: "https://www.buildicy.com/edutech" },
     ],
     links: [
+      { rel: "preload", as: "image", href: "/edutech/IMG_9529.webp", type: "image/webp" },
       { rel: "canonical", href: "https://www.buildicy.com/edutech" },
       { rel: "alternate", href: "https://www.buildicy.com/edutech", hreflang: "x-default" },
       { rel: "alternate", href: "https://www.buildicy.com/edutech", hreflang: "en" },

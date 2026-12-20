@@ -410,21 +410,23 @@
 
 /* Selected Works Horizontal Carousel Track */
 @keyframes infinite-scroll-left {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
 }
 
 @keyframes infinite-scroll-right {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0); }
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
 }
 
 .animate-carousel-left {
   animation: infinite-scroll-left 42s linear infinite;
+  will-change: transform;
 }
 
 .animate-carousel-right {
   animation: infinite-scroll-right 42s linear infinite;
+  will-change: transform;
 }
 
 .animate-carousel-left:hover,
