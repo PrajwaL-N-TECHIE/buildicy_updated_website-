@@ -69,33 +69,45 @@ describe("Buildicy AI Growth Systems — Testimonials, Industry Positioning & Pr
     expect(screen.getByText("Professional Services", { selector: "strong" })).toBeInTheDocument();
   });
 
-  it("renders exact India and International pricing with setup vs monthly clarity, booking/third-party info, and consultation CTAs", () => {
+  it("hides public pricing numbers behind Custom Quote while keeping clarity sections and consultation CTAs", () => {
     const onSelectPkg = vi.fn();
     render(<AIGrowthSystemsPackages onSelectPkg={onSelectPkg} />);
 
-    // India pricing (default)
-    expect(screen.getAllByText("₹35,000").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("₹6,999/mo").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("₹55,000").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("₹12,999/mo").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("₹90,000").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("₹19,999/mo").length).toBeGreaterThan(0);
+    // Public pricing numbers and currency toggle should be hidden
+    for (const price of [
+      "₹35,000",
+      "₹6,999/mo",
+      "₹55,000",
+      "₹12,999/mo",
+      "₹90,000",
+      "₹19,999/mo",
+      "$1,500",
+      "$199/mo",
+      "$2,500",
+      "$499/mo",
+      "$4,500",
+      "$899/mo",
+    ]) {
+      expect(screen.queryByText(price)).not.toBeInTheDocument();
+    }
+    expect(screen.queryByRole("button", { name: /International — USD/i })).not.toBeInTheDocument();
 
-    // Toggle to International — USD ($)
-    fireEvent.click(screen.getByRole("button", { name: /International — USD/i }));
-    expect(screen.getAllByText("$1,500").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("$199/mo").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("$2,500").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("$499/mo").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("$4,500").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("$899/mo").length).toBeGreaterThan(0);
+    // Product-focused heading & minimalist tier strips shown instead
+    expect(screen.getByRole("heading", { name: /Three systems\. One growth engine\./i })).toBeInTheDocument();
+    expect(screen.getAllByText(/Pricing on audit/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText(/Scoped to volume/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Enterprise scope/i).length).toBeGreaterThanOrEqual(1);
 
-    // Pricing clarity sections
+    // Highlighted Setup Fee & Monthly Subscription cards
+    expect(screen.getByText("Setup Fee")).toBeInTheDocument();
+    expect(screen.getByText("Monthly Subscription")).toBeInTheDocument();
+
+    // Pricing clarity sections remain visible
     expect(screen.getByText(/Real-time Calendar Integration/i)).toBeInTheDocument();
     expect(screen.getByText(/Transparent Third-Party Charges/i)).toBeInTheDocument();
 
     // Consultation CTA triggers callback
     fireEvent.click(screen.getByRole("button", { name: /Book Free Consultation/i }));
-    expect(onSelectPkg).toHaveBeenCalledWith("Growth — AI Funnel + AI Receptionist", "intl");
+    expect(onSelectPkg).toHaveBeenCalledWith("Growth — AI Funnel + AI Receptionist", "india");
   });
 });

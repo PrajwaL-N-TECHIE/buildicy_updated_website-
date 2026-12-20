@@ -76,16 +76,22 @@ export function ContactPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!name.trim()) {
-      toast.error("Please enter your name");
+    const trimmedName = name.trim();
+    if (
+      trimmedName.length < 2 ||
+      !/[A-Za-z]{2,}/.test(trimmedName) ||
+      /^(.)\1{2,}$/i.test(trimmedName.replace(/\s/g, ""))
+    ) {
+      toast.error("Please enter your real name (letters only, min 2 characters)");
       return;
     }
-    if (!email.trim() || !email.includes("@")) {
-      toast.error("Please enter a valid email address");
+    const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+    if (!emailRegex.test(email.trim())) {
+      toast.error("Please enter a valid email address (e.g. name@gmail.com)");
       return;
     }
-    if (!message.trim()) {
-      toast.error("Please enter a short message about your project");
+    if (message.trim().length < 5) {
+      toast.error("Please enter a short message about your project (min 5 characters)");
       return;
     }
 
@@ -113,47 +119,74 @@ export function ContactPage() {
     fd.append("submitted_at", new Date().toLocaleString());
 
     try {
-      // 1. Deliver via local backend /api/contact endpoint or direct Resend API
-      const localContactRes = await fetch("/api/contact", {
+      // 1. Primary delivery via Web3Forms -> hello@buildicy.com
+      const web3Res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
         body: JSON.stringify({
+          access_key:
+            (import.meta as any).env?.VITE_WEB3FORMS_KEY ||
+            "8c190e42-277c-4230-a90f-d048629429d3",
+          subject: `New Inquiry: ${name} (${selectedNeed})`,
+          from_name: "Buildicy Contact Form",
           name,
           email,
-          serviceNeeded: selectedNeed,
+          replyto: email,
+          service: selectedNeed,
           message,
         }),
       }).catch(() => null);
 
-      if (!localContactRes?.ok) {
-        // 2. Deliver directly via Resend client fallback
-        await fetch("https://api.resend.com/emails", {
+      const web3Data = await web3Res?.json().catch(() => null);
+
+      if (!web3Res?.ok || !web3Data?.success) {
+        // 2. Fallback: Deliver via local backend /api/contact endpoint
+        const localContactRes = await fetch("/api/contact", {
           method: "POST",
-          headers: {
-            Authorization: `Bearer ${import.meta.env.VITE_RESEND_API_KEY}`,
-            "Content-Type": "application/json",
-          },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            from: "Buildicy Contact <onboarding@resend.dev>",
-            to: [TARGET_EMAIL],
-            reply_to: email,
-            subject: `New Inquiry: ${name} (${selectedNeed})`,
-            html: generateContactEmailHtml({
-              name,
-              email,
-              serviceNeeded: selectedNeed,
-              message,
-              submittedAt: new Date().toLocaleString(),
-            }),
+            name,
+            email,
+            serviceNeeded: selectedNeed,
+            message,
           }),
         }).catch(() => null);
 
-        // 3. Backup to FormSubmit
-        await fetch(`https://formsubmit.co/${TARGET_EMAIL}`, {
-          method: "POST",
-          mode: "no-cors",
-          body: fd,
-        }).catch(() => null);
+        if (!localContactRes?.ok) {
+          // 3. Fallback: Deliver directly via Resend client if configured
+          if (import.meta.env.VITE_RESEND_API_KEY) {
+            await fetch("https://api.resend.com/emails", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${import.meta.env.VITE_RESEND_API_KEY}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                from: "Buildicy Contact <onboarding@resend.dev>",
+                to: [TARGET_EMAIL],
+                reply_to: email,
+                subject: `New Inquiry: ${name} (${selectedNeed})`,
+                html: generateContactEmailHtml({
+                  name,
+                  email,
+                  serviceNeeded: selectedNeed,
+                  message,
+                  submittedAt: new Date().toLocaleString(),
+                }),
+              }),
+            }).catch(() => null);
+          }
+
+          // 4. Backup to FormSubmit
+          await fetch(`https://formsubmit.co/${TARGET_EMAIL}`, {
+            method: "POST",
+            mode: "no-cors",
+            body: fd,
+          }).catch(() => null);
+        }
       }
 
       // Save locally as safety backup
@@ -272,8 +305,9 @@ export function ContactPage() {
                     <input
                       type="text"
                       required
+                      maxLength={60}
                       value={name}
-                      onChange={(e) => setName(e.target.value)}
+                      onChange={(e) => setName(e.target.value.replace(/[^A-Za-z\s.'-]/g, ""))}
                       placeholder="e.g. John Doe"
                       className="w-full rounded-2xl border border-slate-200 bg-slate-50/40 px-4 py-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-slate-900 transition-all"
                     />
@@ -287,8 +321,9 @@ export function ContactPage() {
                     <input
                       type="email"
                       required
+                      maxLength={100}
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
+                      onChange={(e) => setEmail(e.target.value.replace(/\s/g, ""))}
                       placeholder="e.g. john@company.com"
                       className="w-full rounded-2xl border border-slate-200 bg-slate-50/40 px-4 py-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-slate-900 transition-all"
                     />

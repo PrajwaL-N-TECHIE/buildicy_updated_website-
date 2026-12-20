@@ -1850,6 +1850,9 @@ const INDUSTRY_DATA: Record<IndustryType, IndustryData> = {
   },
 };
 
+// Flip to `true` to display public INR/USD pricing numbers again.
+const SHOW_PRICING = false;
+
 export function AIGrowthSystemsPackages({
   onSelectPkg,
 }: {
@@ -2006,69 +2009,91 @@ export function AIGrowthSystemsPackages({
       className="px-4 py-16 sm:px-6 md:px-12 md:py-24 bg-[#faf8f5] text-slate-900 border-t border-slate-200"
     >
       <div className="mx-auto max-w-[1280px]">
-        {/* Header with Title and Currency Toggle */}
-        <div className="reveal-blur flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-10">
+        {/* Header with Title and Optional Currency Toggle */}
+        <div className="reveal-blur flex flex-col md:flex-row md:items-end justify-between gap-6 mb-7 sm:mb-8">
           <div>
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-purple-700 block mb-2">
-              PRICING &amp; PACKAGES
+              {SHOW_PRICING ? "PRICING & PACKAGES" : "AI GROWTH SYSTEMS"}
             </span>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.12]">
-              Simple, transparent pricing.
+              {SHOW_PRICING ? "Simple, transparent pricing." : "Three systems. One growth engine."}
             </h2>
-            <p className="mt-2 text-slate-600 text-sm sm:text-base leading-relaxed">
-              One-time setup fee plus recurring monthly subscription. No hidden fees.
+            <p className="mt-2.5 text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl">
+              {SHOW_PRICING
+                ? "One-time setup fee plus recurring monthly subscription. No hidden fees."
+                : "Deploy the exact AI system your pipeline needs — from instant web capture to a 24/7 AI receptionist and dormant lead reactivation."}
             </p>
           </div>
 
-          {/* Currency Toggle Pill - International USD is first by default */}
-          <div className="shrink-0">
-            <div className="inline-flex items-center p-1 rounded-full bg-white border border-slate-200 shadow-2xs">
-              <button
-                type="button"
-                onClick={() => setMarket("intl")}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                  market === "intl"
-                    ? "bg-purple-600 text-white shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                International — USD ($)
-              </button>
-              <button
-                type="button"
-                onClick={() => setMarket("india")}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                  market === "india"
-                    ? "bg-purple-600 text-white shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                India — INR (₹)
-              </button>
+          {/* Currency Toggle Pill (only shown when public pricing is enabled) */}
+          {SHOW_PRICING && (
+            <div className="shrink-0">
+              <div className="inline-flex items-center p-1 rounded-full bg-white border border-slate-200 shadow-2xs">
+                <button
+                  type="button"
+                  onClick={() => setMarket("intl")}
+                  className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                    market === "intl"
+                      ? "bg-purple-600 text-white shadow-xs"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  International — USD ($)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMarket("india")}
+                  className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                    market === "india"
+                      ? "bg-purple-600 text-white shadow-xs"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  India — INR (₹)
+                </button>
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
-        {/* Pricing Explanations */}
-        <div className="flex flex-col md:flex-row md:items-center gap-3 md:gap-6 mb-8 pb-6 border-b border-slate-200/80 text-xs">
-          <div className="flex items-start sm:items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-purple-600 shrink-0 mt-1.5 sm:mt-0" />
-            <p className="text-slate-600 leading-relaxed">
-              <span className="font-mono font-bold uppercase tracking-wider text-slate-900 mr-1.5">
-                Setup Fee:
-              </span>
-              One-time implementation, configuration and onboarding charge.
-            </p>
+        {/* Pricing Model Highlights (Structured 2-Card Layout) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 mb-8 sm:mb-10">
+          <div className="rounded-2xl p-4 sm:p-5 bg-white border border-slate-200/90 shadow-2xs flex items-start gap-3.5">
+            <div className="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0 mt-0.5">
+              <Zap className="w-4 h-4" />
+            </div>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2 mb-0.5">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">
+                  01 · One-Time
+                </span>
+                <span className="font-display text-sm font-bold text-slate-900">
+                  Setup Fee
+                </span>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Implementation, channel integration, calendar sync, and 14-day onboarding.
+              </p>
+            </div>
           </div>
-          <span className="hidden md:inline text-slate-300">/</span>
-          <div className="flex items-start sm:items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-purple-600 shrink-0 mt-1.5 sm:mt-0" />
-            <p className="text-slate-600 leading-relaxed">
-              <span className="font-mono font-bold uppercase tracking-wider text-slate-900 mr-1.5">
-                Monthly Subscription:
-              </span>
-              Recurring fee for platform access and ongoing services.
-            </p>
+
+          <div className="rounded-2xl p-4 sm:p-5 bg-purple-50/70 border border-purple-200/80 shadow-2xs flex items-start gap-3.5">
+            <div className="w-9 h-9 rounded-xl bg-purple-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm shadow-purple-600/20">
+              <Layers className="w-4 h-4" />
+            </div>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2 mb-0.5">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-purple-600">
+                  02 · Recurring
+                </span>
+                <span className="font-display text-sm font-bold text-slate-900">
+                  Monthly Subscription
+                </span>
+              </div>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                Platform hosting, live monitoring, transcript reviews, and ongoing AI tuning.
+              </p>
+            </div>
           </div>
         </div>
 
@@ -2126,24 +2151,32 @@ export function AIGrowthSystemsPackages({
                 {starter.bestFor}
               </p>
 
-              <div className="mt-5 p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-2.5">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 font-semibold">
-                    One-time Setup
-                  </span>
-                  <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-mono tracking-tight">
-                    {isIntl ? starter.intlSetup : starter.indiaSetup}
-                  </span>
+              {SHOW_PRICING ? (
+                <div className="mt-5 p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-2.5">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 font-semibold">
+                      One-time Setup
+                    </span>
+                    <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-mono tracking-tight">
+                      {isIntl ? starter.intlSetup : starter.indiaSetup}
+                    </span>
+                  </div>
+                  <div className="pt-2 border-t border-slate-200/70 flex items-baseline justify-between gap-2">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-purple-700 font-semibold">
+                      Monthly Subscription
+                    </span>
+                    <span className="text-sm sm:text-base font-bold text-purple-700 font-mono">
+                      {isIntl ? starter.intlMonthly : starter.indiaMonthly}
+                    </span>
+                  </div>
                 </div>
-                <div className="pt-2 border-t border-slate-200/70 flex items-baseline justify-between gap-2">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-purple-700 font-semibold">
-                    Monthly Subscription
-                  </span>
-                  <span className="text-sm sm:text-base font-bold text-purple-700 font-mono">
-                    {isIntl ? starter.intlMonthly : starter.indiaMonthly}
-                  </span>
+              ) : (
+                <div className="mt-5 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2 text-[11px]">
+                  <span className="font-mono font-semibold text-slate-700">14-day deploy</span>
+                  <span className="text-slate-300">·</span>
+                  <span className="font-medium text-slate-500">Pricing on audit</span>
                 </div>
-              </div>
+              )}
 
               <div className="mt-6 pt-5 border-t border-slate-100 space-y-2.5">
                 {starter.features.map((feat, i) => (
@@ -2159,7 +2192,7 @@ export function AIGrowthSystemsPackages({
               onClick={() => onSelectPkg(starter.name, market)}
               className="mt-8 w-full py-3.5 px-4 rounded-xl border border-slate-300 hover:border-purple-400 bg-white hover:bg-purple-50/50 text-slate-900 font-semibold text-xs transition-all cursor-pointer shadow-2xs"
             >
-              {starter.cta} →
+              {SHOW_PRICING ? starter.cta : "Get Starter Details"} →
             </button>
           </div>
 
@@ -2190,24 +2223,32 @@ export function AIGrowthSystemsPackages({
                 {growth.bestFor}
               </p>
 
-              <div className="mt-5 p-4 rounded-2xl bg-purple-50/70 border border-purple-200/80 space-y-2.5">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-slate-600 font-semibold">
-                    One-time Setup
-                  </span>
-                  <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-mono tracking-tight">
-                    {isIntl ? growth.intlSetup : growth.indiaSetup}
-                  </span>
+              {SHOW_PRICING ? (
+                <div className="mt-5 p-4 rounded-2xl bg-purple-50/70 border border-purple-200/80 space-y-2.5">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-slate-600 font-semibold">
+                      One-time Setup
+                    </span>
+                    <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-mono tracking-tight">
+                      {isIntl ? growth.intlSetup : growth.indiaSetup}
+                    </span>
+                  </div>
+                  <div className="pt-2 border-t border-purple-200/60 flex items-baseline justify-between gap-2">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-purple-800 font-semibold">
+                      Monthly Subscription
+                    </span>
+                    <span className="text-sm sm:text-base font-bold text-purple-700 font-mono">
+                      {isIntl ? growth.intlMonthly : growth.indiaMonthly}
+                    </span>
+                  </div>
                 </div>
-                <div className="pt-2 border-t border-purple-200/60 flex items-baseline justify-between gap-2">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-purple-800 font-semibold">
-                    Monthly Subscription
-                  </span>
-                  <span className="text-sm sm:text-base font-bold text-purple-700 font-mono">
-                    {isIntl ? growth.intlMonthly : growth.indiaMonthly}
-                  </span>
+              ) : (
+                <div className="mt-5 px-3.5 py-2.5 rounded-xl bg-purple-50/80 border border-purple-200/80 flex items-center justify-between gap-2 text-[11px]">
+                  <span className="font-mono font-semibold text-purple-900">14-day deploy</span>
+                  <span className="text-purple-300">·</span>
+                  <span className="font-medium text-purple-700">Scoped to volume</span>
                 </div>
-              </div>
+              )}
 
               <div className="mt-6 pt-5 border-t border-slate-100">
                 <div className="mb-3 px-3 py-1.5 rounded-xl bg-purple-100/70 border border-purple-200/70 text-[11px] font-mono font-bold text-purple-900 flex items-center gap-1.5">
@@ -2256,24 +2297,32 @@ export function AIGrowthSystemsPackages({
                 {scale.bestFor}
               </p>
 
-              <div className="mt-5 p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-2.5">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 font-semibold">
-                    One-time Setup
-                  </span>
-                  <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-mono tracking-tight">
-                    {isIntl ? scale.intlSetup : scale.indiaSetup}
-                  </span>
+              {SHOW_PRICING ? (
+                <div className="mt-5 p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-2.5">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 font-semibold">
+                      One-time Setup
+                    </span>
+                    <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-mono tracking-tight">
+                      {isIntl ? scale.intlSetup : scale.indiaSetup}
+                    </span>
+                  </div>
+                  <div className="pt-2 border-t border-slate-200/70 flex items-baseline justify-between gap-2">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-purple-700 font-semibold">
+                      Monthly Subscription
+                    </span>
+                    <span className="text-sm sm:text-base font-bold text-purple-700 font-mono">
+                      {isIntl ? scale.intlMonthly : scale.indiaMonthly}
+                    </span>
+                  </div>
                 </div>
-                <div className="pt-2 border-t border-slate-200/70 flex items-baseline justify-between gap-2">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-purple-700 font-semibold">
-                    Monthly Subscription
-                  </span>
-                  <span className="text-sm sm:text-base font-bold text-purple-700 font-mono">
-                    {isIntl ? scale.intlMonthly : scale.indiaMonthly}
-                  </span>
+              ) : (
+                <div className="mt-5 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2 text-[11px]">
+                  <span className="font-mono font-semibold text-slate-700">Multi-rep ready</span>
+                  <span className="text-slate-300">·</span>
+                  <span className="font-medium text-slate-500">Enterprise scope</span>
                 </div>
-              </div>
+              )}
 
               <div className="mt-6 pt-5 border-t border-slate-100">
                 <div className="mb-3 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-[11px] font-mono font-bold text-slate-800 flex items-center gap-1.5">
@@ -2374,18 +2423,27 @@ export function AIGrowthSystemsPackages({
               {activeMobilePkg.bestFor}
             </p>
             <div className="pt-2 border-t border-slate-200/80 grid grid-cols-2 gap-2 text-xs">
-              <div>
-                <span className="text-[10px] font-mono uppercase text-slate-500 block">Setup Fee</span>
-                <span className="font-bold font-mono text-slate-900">
-                  {isIntl ? activeMobilePkg.intlSetup : activeMobilePkg.indiaSetup}
-                </span>
-              </div>
-              <div className="text-right">
-                <span className="text-[10px] font-mono uppercase text-purple-700 block">Monthly</span>
-                <span className="font-bold font-mono text-purple-700">
-                  {isIntl ? activeMobilePkg.intlMonthly : activeMobilePkg.indiaMonthly}
-                </span>
-              </div>
+              {SHOW_PRICING ? (
+                <>
+                  <div>
+                    <span className="text-[10px] font-mono uppercase text-slate-500 block">Setup Fee</span>
+                    <span className="font-bold font-mono text-slate-900">
+                      {isIntl ? activeMobilePkg.intlSetup : activeMobilePkg.indiaSetup}
+                    </span>
+                  </div>
+                  <div className="text-right">
+                    <span className="text-[10px] font-mono uppercase text-purple-700 block">Monthly</span>
+                    <span className="font-bold font-mono text-purple-700">
+                      {isIntl ? activeMobilePkg.intlMonthly : activeMobilePkg.indiaMonthly}
+                    </span>
+                  </div>
+                </>
+              ) : (
+                <div className="col-span-2 flex items-center justify-between text-[11px]">
+                  <span className="font-mono font-semibold text-slate-700">14-day deploy</span>
+                  <span className="font-medium text-purple-700">Pricing on audit</span>
+                </div>
+              )}
             </div>
           </div>
 
@@ -2462,13 +2520,17 @@ export function AIGrowthSystemsPackages({
                 <tr className="border-b border-slate-200 bg-slate-50/70">
                   <th className="py-4 px-6 font-bold text-slate-800 w-[38%]">
                     <span className="block">Feature</span>
-                    <span className="text-[11px] font-normal text-slate-500">Setup + Monthly shown per tier</span>
+                    <span className="text-[11px] font-normal text-slate-500">
+                      {SHOW_PRICING ? "Setup + Monthly shown per tier" : "Three product tiers · Pricing shared after audit"}
+                    </span>
                   </th>
                   <th className="py-4 px-4 font-bold text-slate-800 text-center w-[20%]">
                     <span className="block">Starter</span>
-                    <span className="block text-[11px] font-mono font-semibold text-slate-600 mt-0.5">
-                      {isIntl ? starter.intlSetup : starter.indiaSetup} + {isIntl ? starter.intlMonthly : starter.indiaMonthly}
-                    </span>
+                    {SHOW_PRICING && (
+                      <span className="block text-[11px] font-mono font-semibold text-slate-600 mt-0.5">
+                        {isIntl ? starter.intlSetup : starter.indiaSetup} + {isIntl ? starter.intlMonthly : starter.indiaMonthly}
+                      </span>
+                    )}
                   </th>
                   <th className="py-4 px-4 font-bold text-purple-950 bg-purple-100/40 text-center w-[22%] border-x border-purple-200/60">
                     <div className="inline-flex items-center justify-center gap-1.5">
@@ -2477,15 +2539,19 @@ export function AIGrowthSystemsPackages({
                         Popular
                       </span>
                     </div>
-                    <span className="block text-[11px] font-mono font-semibold text-purple-800 mt-0.5">
-                      {isIntl ? growth.intlSetup : growth.indiaSetup} + {isIntl ? growth.intlMonthly : growth.indiaMonthly}
-                    </span>
+                    {SHOW_PRICING && (
+                      <span className="block text-[11px] font-mono font-semibold text-purple-800 mt-0.5">
+                        {isIntl ? growth.intlSetup : growth.indiaSetup} + {isIntl ? growth.intlMonthly : growth.indiaMonthly}
+                      </span>
+                    )}
                   </th>
                   <th className="py-4 px-4 font-bold text-slate-800 text-center w-[20%]">
                     <span className="block">Scale</span>
-                    <span className="block text-[11px] font-mono font-semibold text-slate-600 mt-0.5">
-                      {isIntl ? scale.intlSetup : scale.indiaSetup} + {isIntl ? scale.intlMonthly : scale.indiaMonthly}
-                    </span>
+                    {SHOW_PRICING && (
+                      <span className="block text-[11px] font-mono font-semibold text-slate-600 mt-0.5">
+                        {isIntl ? scale.intlSetup : scale.indiaSetup} + {isIntl ? scale.intlMonthly : scale.indiaMonthly}
+                      </span>
+                    )}
                   </th>
                 </tr>
               </thead>
