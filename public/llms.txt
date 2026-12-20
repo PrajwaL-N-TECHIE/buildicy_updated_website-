@@ -1,28 +1,45 @@
-# Buildicy — AI Growth Systems & Product Engineering Studio
+# Buildicy — AI Growth Systems Platform
 
-> Thoughtful AI systems engineered to capture, qualify, and convert leads 24/7. Built around your business.
+> Buildicy installs adaptable AI Growth Systems that capture enquiries in seconds, qualify prospects, recover missed calls, and book qualified appointments 24/7 across web, WhatsApp, and phone.
 
-Buildicy is an AI growth systems and product engineering studio founded in February 2026 by Prajwal N (CEO) and Mayur P (CTO), headquartered in Coimbatore, Tamil Nadu, India, working with clients worldwide.
+Buildicy is an AI Growth Systems platform founded in February 2026 by Prajwal N (CEO) and Mayur P (CTO), headquartered in Coimbatore, Tamil Nadu, India, serving businesses in India and worldwide.
 
-## Core Systems & Solutions
+## Product Tiers (Three Systems. One Growth Engine.)
 
-- **Starter — AI Lead Machine & Funnel**: Captures enquiries in sub-3 seconds across web forms, qualifies buyers using custom scoring rules, syncs directly with Cal.com or Google Calendar, and cuts no-shows below 8%.
-- **Growth — 24/7 AI Receptionist & Front Desk**: Answers phone calls and WhatsApp 24/7 with ultra-low latency, answers FAQs, qualifies prospects, books appointments, and triggers instant SMS/WhatsApp triage for dropped or missed calls.
-- **Scale — Complete AI Growth Engine**: Full-stack revenue engine featuring omnichannel capture, two-way CRM sync (HubSpot, GoHighLevel, Pipedrive), cold lead reactivation, conversation objection mining, and weekly model tuning.
-- **Custom Software & Internal Portals**: Tailored web apps, client CRMs, workflow automations, and proprietary studio infrastructure.
+- **Starter — AI Funnel & Booking**: Sub-3-second web enquiry capture, BANT lead qualification and scoring, automated appointment booking synced with Cal.com or Google Calendar, multi-touch reminders, 1-click AI no-show recovery, WhatsApp lead alerts, and 2-way CRM sync.
+- **Growth — AI Funnel + AI Receptionist** (Most Popular): Everything in Starter, plus a 24/7 AI Voice Receptionist (inbound triage and booking in < 400ms), full 2-way WhatsApp AI conversations and slot scheduling, missed-call recovery (automated call-to-text in < 10s), and 2-way CRM pipeline sync with call summaries and recordings.
+- **Scale — AI Growth Intelligence**: Everything in Growth, plus AI Lead Reactivation (re-engages dormant CRM leads without ad spend), AI Conversation Insights (objection and drop-off mining), AI Conversion Optimisation (monthly feedback loop tuning), multi-rep round-robin calendar routing, and omnichannel capture.
 
-## Delivery & Protocol
+## Pricing Model
 
-- **14-Day Implementation Sprint**: Fixed 14-day guaranteed delivery from architecture audit, custom guardrail training, and telephony integration to staff handover.
-- **Client Ownership**: Clients retain 100% ownership of their data, prompts, CRM integrations, and workflows. Zero vendor lock-in.
-- **Zero Hallucination Guardrails**: Systems operate strictly on client-approved knowledge bases with real-time human escalation triggers.
+- **One-Time Setup Fee**: Covers implementation, channel integration, calendar sync, and 14-day onboarding.
+- **Monthly Subscription**: Covers platform hosting, live monitoring, transcript reviews, and ongoing AI tuning.
+- **Transparent Third-Party Charges**: Direct usage fees (WhatsApp Business API conversation fees, Voice AI telephony/LLM usage, or paid CRM seats) are billed to the client's own accounts at actuals with zero markup.
+- **Custom Quote**: Shared during the free 30-minute AI Growth Audit based on enquiry volume and integrations.
+
+## Industries Supported
+
+Buildicy is an adaptable platform configured around each business's workflow — not limited to a single vertical:
+
+- **Real Estate**: Site visit booking, budget/locality qualification, brochure delivery, missed-call recovery during tours, and 90-day cold buyer reactivation.
+- **Education & Coaching**: Student and discovery call scheduling, eligibility/budget scoring, prospectus delivery, admissions/advisory WhatsApp booking, and past-enquiry reactivation.
+- **Healthcare**: Patient appointment intake, urgency qualification, practitioner calendar sync, visit reminders, 24/7 AI front desk, and patient recall lists.
+- **Professional Services**: B2B discovery call booking, BANT fit qualification, pre-call intake briefs, client concierge calls, and stalled proposal reactivation.
+- **Hospitality**: Direct reservation capture, party size/date qualification, WhatsApp concierge booking, zero missed calls during peak hours, and repeat guest reactivation.
+
+## Integrations & Deployment
+
+- **Calendars**: Cal.com, Google Calendar, Calendly, and CRM calendars with real-time availability and 1-click rescheduling.
+- **CRMs & Channels**: HubSpot, GoHighLevel, Salesforce, Zoho, Pipedrive, WhatsApp Business API, web chat, inbound voice, email, and Google Sheets.
+- **14-Day Implementation**: Day 1–3 audit & blueprint, Day 4–10 build & integrate, Day 11–13 stress test, Day 14 go-live.
+- **Ownership & Privacy**: Clients retain 100% ownership of workflows, prompts, and customer data inside their own accounts.
 
 ## Primary Pages
 
-- [Home Page](https://www.buildicy.com/): Outcome overview, interactive 7-step autonomous engine demo, transparent pricing ladder, and case studies.
-- [Founders & Leadership](https://www.buildicy.com/founders): Background on founders Prajwal N and Mayur P, 10-year technical collaboration, and engineering philosophy.
-- [Free Lead-Leak Audit](https://www.buildicy.com/contact): Book a complimentary 30-minute consultation, missed-enquiry diagnostic, and fixed project estimate.
-- [Privacy Policy](https://www.buildicy.com/privacy): Rigorous data privacy, encryption standards, and client confidentiality terms.
+- [Buildicy AI Growth Systems (Home)](https://www.buildicy.com/): Product overview, interactive demo, Starter/Growth/Scale tiers, industry examples, feature comparison matrix, and FAQs.
+- [Book a Free 30-Min AI Growth Audit / Contact](https://www.buildicy.com/contact): Reach the founders or request an audit and tailored quote.
+- [Founders & Leadership](https://www.buildicy.com/founders): Background on Prajwal N (CEO) and Mayur P (CTO).
+- [Privacy Policy](https://www.buildicy.com/privacy): Data privacy, ownership, and confidentiality terms.
 
 ## Contact Information
 

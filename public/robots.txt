@@ -1,3 +1,5 @@
+# Buildicy AI Growth Systems — Search & AI Crawler Rules
+
 User-agent: Googlebot
 Allow: /
 Allow: /favicon.ico
@@ -5,6 +7,7 @@ Allow: /favicon.svg
 Allow: /logo.png
 Allow: /og-image.png
 Allow: /apple-touch-icon.png
+Disallow: /edutech
 Disallow: /*.docx$
 Disallow: /docs/*.docx$
 Disallow: /api/
@@ -14,8 +17,40 @@ Allow: /
 
 User-agent: Bingbot
 Allow: /
+Disallow: /edutech
 Disallow: /*.docx$
 Disallow: /docs/*.docx$
+Disallow: /api/
+
+# AI Search & Assistant Crawlers (ChatGPT, Perplexity, Claude, Google AI)
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /edutech
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /edutech
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /edutech
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /edutech
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /edutech
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /edutech
 Disallow: /api/
 
 User-agent: Twitterbot
@@ -26,10 +61,10 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /edutech
 Disallow: /*.docx$
 Disallow: /docs/*.docx$
 Disallow: /api/
 
 Sitemap: https://www.buildicy.com/sitemap.xml
-# LLM / AI Search Crawlers Reference
-# https://www.buildicy.com/llms.txt
+# LLM / AI Search Reference: https://www.buildicy.com/llms.txt

@@ -4,6 +4,7 @@ import { EduTechPage } from "../components/EduTechPage";
 export const Route = createFileRoute("/edutech")({
   head: () => ({
     meta: [
+      { name: "robots", content: "noindex, nofollow" },
       { title: "Buildicy EduTech — Industry-Academia Training & Innovation Partner" },
       {
         name: "description",

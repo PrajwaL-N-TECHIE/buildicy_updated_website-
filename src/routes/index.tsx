@@ -57,19 +57,19 @@ export const Route = createFileRoute("/")({
     meta: [
       {
         title:
-          "Buildicy | AI Growth Systems & 24/7 Lead Capture Studio",
+          "Buildicy | AI Growth Systems — 24/7 AI Receptionist & Lead Capture",
       },
       {
         name: "description",
         content:
-          "Buildicy installs AI Growth Systems that capture enquiries, respond in seconds, qualify prospects, and book meetings for B2B businesses.",
+          "Buildicy installs adaptable AI Growth Systems that capture enquiries in seconds, qualify leads, recover missed calls, and book appointments 24/7 across web, WhatsApp, and phone. Built for Real Estate, Education & Coaching, Healthcare, Professional Services, and Hospitality.",
       },
       {
         name: "keywords",
         content:
-          "AI Growth Systems, AI Lead Recovery, B2B Booking Systems, AI Receptionist, WhatsApp AI Lead Capture, Automated Qualification, Buildicy Studio, AI Growth Systems Studio Coimbatore India",
+          "AI Growth Systems, AI Receptionist, WhatsApp AI Lead Capture, Automated Appointment Booking, AI Lead Qualification, Missed Call Recovery AI, AI Lead Reactivation, AI Sales Automation India, Buildicy, Real Estate AI Lead Capture, Healthcare AI Receptionist, Hospitality AI Concierge",
       },
-      { name: "author", content: "Buildicy Studio" },
+      { name: "author", content: "Buildicy" },
       { name: "creator", content: "Buildicy" },
       { name: "publisher", content: "Buildicy" },
       { name: "geo.region", content: "IN-TN" },
@@ -81,96 +81,148 @@ export const Route = createFileRoute("/")({
       {
         property: "og:title",
         content:
-          "Buildicy | AI Growth Systems & 24/7 Lead Capture Studio",
+          "Buildicy | AI Growth Systems — 24/7 AI Receptionist & Lead Capture",
       },
       {
         property: "og:description",
         content:
-          "Buildicy installs AI Growth Systems that capture enquiries, respond in seconds, qualify prospects, and book meetings for B2B businesses.",
+          "Capture enquiries in seconds, qualify buyers, recover missed calls, and book appointments 24/7 across web, WhatsApp, and phone.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://www.buildicy.com/" },
       { property: "og:image", content: "https://www.buildicy.com/og-image.png" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Buildicy — AI Growth Systems Studio" },
+      { property: "og:image:alt", content: "Buildicy — AI Growth Systems Platform" },
       { property: "og:locale", content: "en_US" },
       { property: "og:locale:alternate", content: "en_IN" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@buildicy" },
-      { name: "twitter:title", content: "Buildicy — AI Growth Systems Studio" },
+      { name: "twitter:title", content: "Buildicy | AI Growth Systems Platform" },
       {
         name: "twitter:description",
         content:
-          "Thoughtful AI systems engineered to capture, qualify, and convert leads 24/7. Built around your business.",
+          "Three AI systems. One growth engine. Instant lead capture, 24/7 AI receptionist, WhatsApp automation, and automated booking.",
       },
       { name: "twitter:image", content: "https://www.buildicy.com/og-image.png" },
-      { name: "twitter:image:alt", content: "Buildicy — AI Growth Systems Studio" },
+      { name: "twitter:image:alt", content: "Buildicy — AI Growth Systems Platform" },
     ],
     links: [
       { rel: "canonical", href: "https://www.buildicy.com/" },
       { rel: "alternate", href: "https://www.buildicy.com/", hreflang: "x-default" },
       { rel: "alternate", href: "https://www.buildicy.com/", hreflang: "en" },
+      { rel: "alternate", type: "text/plain", href: "https://www.buildicy.com/llms.txt", title: "Buildicy LLM Summary" },
     ],
     scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "ProfessionalService",
-          name: "Buildicy",
-          alternateName: "Buildicy AI Growth Systems Studio",
-          description:
-            "Buildicy installs AI Growth Systems that capture enquiries, qualify prospects, and book qualified meetings for B2B service businesses.",
-          url: "https://buildicy.com",
-          email: "hello@buildicy.com",
-          telephone: "+919150890205",
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "Coimbatore",
-            addressRegion: "Tamil Nadu",
-            addressCountry: "IN",
-          },
-          areaServed: [
-            { "@type": "Country", name: "India" },
-            { "@type": "Country", name: "United States" },
-            { "@type": "Country", name: "United Kingdom" },
-            { "@type": "Country", name: "United Arab Emirates" },
-            { "@type": "Country", name: "Australia" },
-            { "@type": "Country", name: "Canada" },
+          "@graph": [
+            {
+              "@type": "SoftwareApplication",
+              name: "Buildicy AI Growth Systems",
+              applicationCategory: "BusinessApplication",
+              operatingSystem: "Web",
+              url: "https://www.buildicy.com/",
+              description:
+                "Adaptable AI Growth Systems platform for instant enquiry capture, lead qualification, 24/7 AI voice and WhatsApp receptionist, missed-call recovery, automated appointment booking, and dormant lead reactivation.",
+              provider: {
+                "@type": "Organization",
+                name: "Buildicy",
+                url: "https://www.buildicy.com/",
+                email: "hello@buildicy.com",
+                telephone: "+919150890205",
+                logo: "https://www.buildicy.com/logo.png",
+                address: {
+                  "@type": "PostalAddress",
+                  addressLocality: "Coimbatore",
+                  addressRegion: "Tamil Nadu",
+                  addressCountry: "IN",
+                },
+              },
+              featureList: [
+                "Sub-3-second AI enquiry capture across web, WhatsApp, and phone",
+                "BANT lead qualification and automated scoring",
+                "Automated appointment booking synced with Cal.com and Google Calendar",
+                "24/7 AI Voice Receptionist and missed-call recovery",
+                "Full 2-way WhatsApp AI conversations",
+                "2-way CRM sync (HubSpot, GoHighLevel, Pipedrive, Salesforce, Zoho)",
+                "AI Lead Reactivation and Conversation Insights",
+              ],
+              areaServed: ["IN", "US", "GB", "AE", "AU", "CA"],
+              hasOfferCatalog: {
+                "@type": "OfferCatalog",
+                name: "Buildicy AI Growth Systems",
+                itemListElement: [
+                  {
+                    "@type": "Offer",
+                    itemOffered: {
+                      "@type": "Service",
+                      name: "Starter — AI Funnel & Booking",
+                      description:
+                        "Sub-3s web enquiry capture, BANT qualification, Cal.com/Google Calendar booking, reminders, and AI no-show recovery.",
+                    },
+                  },
+                  {
+                    "@type": "Offer",
+                    itemOffered: {
+                      "@type": "Service",
+                      name: "Growth — AI Funnel + AI Receptionist",
+                      description:
+                        "Everything in Starter plus 24/7 AI Voice Receptionist, 2-way WhatsApp AI booking, missed-call recovery, and 2-way CRM sync.",
+                    },
+                  },
+                  {
+                    "@type": "Offer",
+                    itemOffered: {
+                      "@type": "Service",
+                      name: "Scale — AI Growth Intelligence",
+                      description:
+                        "Everything in Growth plus AI Lead Reactivation, AI Conversation Insights, AI Conversion Optimisation, and multi-rep routing.",
+                    },
+                  },
+                ],
+              },
+            },
+            {
+              "@type": "FAQPage",
+              mainEntity: [
+                {
+                  "@type": "Question",
+                  name: "Do we own the AI system after launch?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Yes. Prompts, workflows, dialogue trees, and automation code are transferred to you on day 14 with zero black-box lock-in.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "Which industries does Buildicy AI Growth Systems support?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Buildicy is an adaptable platform configured for Real Estate, Education & Coaching, Healthcare, Professional Services, Hospitality, and other enquiry-driven businesses.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "Which CRMs and calendars integrate with Buildicy?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "HubSpot, GoHighLevel, Salesforce, Zoho, Pipedrive, Calendly, Cal.com, Google Calendar, Google Sheets, and custom REST APIs.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "How fast is deployment?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "14 days from audit and blueprint (Days 1–3) to build and integrate (Days 4–10), stress testing (Days 11–13), and go-live (Day 14).",
+                  },
+                },
+              ],
+            },
           ],
-          hasOfferCatalog: {
-            "@type": "OfferCatalog",
-            name: "AI Growth Systems",
-            itemListElement: [
-              {
-                "@type": "Offer",
-                itemOffered: {
-                  "@type": "Service",
-                  name: "AI Funnel System",
-                  description: "Turn website enquiries into qualified booked calls.",
-                },
-              },
-              {
-                "@type": "Offer",
-                itemOffered: {
-                  "@type": "Service",
-                  name: "AI Lead Concierge",
-                  description:
-                    "Handle incoming enquiries and book suitable prospects 24/7 across WhatsApp, Web, and Calls.",
-                },
-              },
-              {
-                "@type": "Offer",
-                itemOffered: {
-                  "@type": "Service",
-                  name: "Complete AI Growth Engine",
-                  description:
-                    "Connect enquiries, follow-ups, sales teams, CRM, and revenue reporting.",
-                },
-              },
-            ],
-          },
         }),
       },
     ],
