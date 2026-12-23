@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { toast } from "sonner";
 import {
   ArrowRight,
@@ -8,39 +7,18 @@ import {
   Clock,
   PhoneCall,
   Users,
-  Flame,
-  ChevronDown,
   Sparkles,
   CheckCircle2,
   Calendar,
-  MessageSquare,
-  Bot,
-  Database,
-  Layers,
-  BarChart3,
-  Globe,
-  Building2,
-  Briefcase,
-  GraduationCap,
-  Home,
-  UserCheck,
   TrendingUp,
-  Search,
-  Check,
   ExternalLink,
-  Laptop,
-  Code2,
-  Volume2,
-  VolumeX,
   Play,
   Pause,
-  Maximize2,
   X,
 } from "lucide-react";
 import { HeroTypewriter } from "../components/HeroTypewriter";
 import { AuditBookingModal } from "../components/AuditBookingModal";
 import FolderFloat from "../components/FolderFloat";
-import CircularCarousel from "../components/CircularCarousel";
 import { PORTAL_ITEMS } from "../config/links";
 
 export const Route = createFileRoute("/")({
@@ -541,7 +519,6 @@ function Index() {
 
         {/* 4. Proof: named case study + testimonials */}
         <RealEstateProofOfImpact onOpenAudit={() => handleOpenAudit()} />
-        <FeaturedProjectsSection onOpenAudit={(pkgName) => handleOpenAudit(pkgName)} />
 
         {/* 5. Offer: one clean package ladder */}
         <AIGrowthSystemsPackages onSelectPkg={(pkg, market) => handleOpenAudit(pkg, market)} />
@@ -652,9 +629,7 @@ function Nav({ onOpenAudit }: { onOpenAudit: () => void }) {
           <a href="#faq" className="link-line hover:text-slate-900 transition-colors">
             FAQ
           </a>
-          <Link to="/founders" className="link-line hover:text-purple-600 transition-colors">
-            Founders
-          </Link>
+
         </nav>
         <div className="flex items-center gap-2 sm:gap-3">
           <button
@@ -720,14 +695,7 @@ function Nav({ onOpenAudit }: { onOpenAudit: () => void }) {
               <span>Case Study</span>
               <span className="text-xs font-mono text-purple-700">04</span>
             </a>
-            <Link
-              to="/founders"
-              onClick={() => setMobileMenuOpen(false)}
-              className="p-3 rounded-2xl hover:bg-slate-100 transition-colors flex items-center justify-between"
-            >
-              <span>Founders & Leadership</span>
-              <span className="text-xs font-mono font-bold text-purple-700">05</span>
-            </Link>
+
             <a
               href="#faq"
               onClick={() => setMobileMenuOpen(false)}
@@ -1856,248 +1824,7 @@ function AIGrowthSystemsPackages({
   );
 }
 
-/* =========================================================================
-   FEATURED SYSTEMS & CLIENT WORK (3D Circular Carousel)
-   ========================================================================= */
 
-interface FeaturedProject {
-  id: string;
-  src: string;
-  alt: string;
-  title: string;
-  subtitle: string;
-  category: string;
-  badge: string;
-  year: string;
-  description: string;
-  outcome: string;
-}
-
-const FEATURED_PROJECTS: FeaturedProject[] = [
-  {
-    id: "growzo",
-    src: "/thumbnails/growzo.jpg",
-    alt: "GrowZO AI Voice Agent",
-    title: "GrowZO",
-    subtitle: "AI Voice & Cold Calling Agent",
-    category: "AI Voice",
-    badge: "Live Voice Agent",
-    year: "2025",
-    description: "Autonomous AI voice agent handling outbound calls, live qualification, and calendar booking 24/7.",
-    outcome: "10× outreach volume • −80% manual sales effort",
-  },
-  {
-    id: "bizbrain",
-    src: "/thumbnails/bizbrain.jpg",
-    alt: "BizBrain Autonomous CRM",
-    title: "BizBrain",
-    subtitle: "Autonomous Pipeline CRM",
-    category: "AI CRM",
-    badge: "Production CRM",
-    year: "2025",
-    description: "Centralized AI CRM unifying omnichannel inquiries, lead scoring, and automated deal pipeline routing.",
-    outcome: "−60% manual CRM work",
-  },
-  {
-    id: "markeee",
-    src: "/thumbnails/markeee.jpg",
-    alt: "Markeee Lead Funnel",
-    title: "Markeee",
-    subtitle: "Inbound Lead Qualification Funnel",
-    category: "Lead Inbound",
-    badge: "Inbound Engine",
-    year: "2025",
-    description: "Multi-channel inbound marketing and automated lead capture funnel converting visits to booked calls.",
-    outcome: "3× faster lead response",
-  },
-  {
-    id: "clientsync-os",
-    src: "/thumbnails/clientsync-os.jpg",
-    alt: "ClientSync Operations OS",
-    title: "ClientSync OS",
-    subtitle: "Client Onboarding & Operations OS",
-    category: "Operations",
-    badge: "Client OS",
-    year: "2024",
-    description: "Automated onboarding, project milestones, and client communication system eliminating operational bottlenecks.",
-    outcome: "−50% fragmented workflows",
-  },
-  {
-    id: "vibestay",
-    src: "/thumbnails/vibestay.jpg",
-    alt: "VibeStay Direct Booking Engine",
-    title: "VibeStay",
-    subtitle: "Direct Booking & Guest Engine",
-    category: "Hospitality",
-    badge: "Booking Platform",
-    year: "2025",
-    description: "High-conversion direct booking engine with instant room inventory reservation and guest messaging.",
-    outcome: "+65% direct booking engagement",
-  },
-  {
-    id: "tuition-os",
-    src: "/thumbnails/tuition-os.jpg",
-    alt: "Tuition OS Academy System",
-    title: "Tuition OS",
-    subtitle: "Academy Operations & Inquiries System",
-    category: "Education",
-    badge: "Academy SaaS",
-    year: "2024",
-    description: "Multi-branch platform automating student enrollment inquiries, attendance, and tuition collections.",
-    outcome: "−65% administrative manual workload",
-  },
-];
-
-function FeaturedProjectsSection({
-  onOpenAudit,
-}: {
-  onOpenAudit: (pkgName?: string) => void;
-}) {
-  const [selectedProject, setSelectedProject] = useState<FeaturedProject | null>(null);
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  useEffect(() => {
-    if (!selectedProject) return;
-    const orig = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedProject(null);
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.body.style.overflow = orig;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [selectedProject]);
-
-  return (
-    <section
-      id="projects"
-      className="px-6 py-16 md:px-12 md:py-24 bg-[#faf8f5] text-slate-900 border-t border-slate-200 overflow-hidden relative"
-    >
-      <div className="mx-auto max-w-[1380px]">
-        {/* Minimalist Section Header */}
-        <div className="reveal-blur text-center max-w-xl mx-auto mb-6 sm:mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-purple-50 text-purple-700 border border-purple-200/80 mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-purple-600 animate-pulse" />
-            CLIENT SYSTEMS
-          </div>
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
-            Systems We've Deployed.
-          </h2>
-          <p className="mt-2 text-slate-500 text-xs sm:text-sm">
-            Live AI agents and autonomous platforms built for real businesses.
-          </p>
-        </div>
-
-        {/* 3D Circular Carousel Container */}
-        <div className="w-full h-[500px] sm:h-[550px] md:h-[580px] relative overflow-hidden flex items-center justify-center select-none">
-          <CircularCarousel
-            items={FEATURED_PROJECTS}
-            preset="cylinder"
-            intro="rise"
-            cardWidth={260}
-            aspectRatio={1.35}
-            speed={11}
-            captions={true}
-            draggable={true}
-            fadeColor="#faf8f5"
-            innerShade={0.12}
-            onItemClick={(item) => setSelectedProject(item as FeaturedProject)}
-          />
-        </div>
-      </div>
-
-      {/* Case Preview Modal */}
-      {isClient &&
-        selectedProject &&
-        createPortal(
-          <div
-            className="fixed inset-0 z-[9999] flex items-center justify-center p-3.5 sm:p-6 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-200"
-            onClick={() => setSelectedProject(null)}
-          >
-            <div
-              className="relative w-full max-w-lg max-h-[88dvh] overflow-y-auto rounded-3xl bg-white border border-slate-200 text-slate-900 shadow-2xl p-5 sm:p-7 no-scrollbar my-auto"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                type="button"
-                onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 sm:top-5 sm:right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors cursor-pointer text-sm font-bold z-10"
-                aria-label="Close details"
-              >
-                <X className="w-4 h-4" />
-              </button>
-
-              <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-slate-100 mb-4 border border-slate-200">
-                <img
-                  src={selectedProject.src}
-                  alt={selectedProject.title}
-                  className="w-full h-full object-cover object-center"
-                />
-                <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-slate-900/85 backdrop-blur-md text-white px-3 py-1 rounded-full text-xs font-mono">
-                  <span>{selectedProject.badge}</span>
-                  <span>•</span>
-                  <span>{selectedProject.year}</span>
-                </div>
-              </div>
-
-              <div className="mb-3">
-                <span className="text-[10px] font-mono font-bold text-purple-700 bg-purple-50 border border-purple-200 px-2.5 py-0.5 rounded-full uppercase tracking-wider inline-block mb-1.5">
-                  {selectedProject.category}
-                </span>
-                <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                  {selectedProject.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 mt-1.5 font-light leading-relaxed">
-                  {selectedProject.description}
-                </p>
-              </div>
-
-              <div className="my-3.5 p-3 rounded-2xl bg-[#faf8f5] border border-slate-200 flex items-center gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <div>
-                  <span className="text-[9px] font-mono uppercase tracking-wider text-slate-400 block font-semibold">
-                    Documented Studio Outcome
-                  </span>
-                  <span className="text-xs sm:text-sm font-mono font-bold text-slate-900">
-                    {selectedProject.outcome}
-                  </span>
-                </div>
-              </div>
-
-              <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row gap-2.5 mt-4">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const label = selectedProject.title;
-                    setSelectedProject(null);
-                    onOpenAudit(label);
-                  }}
-                  className="flex-1 rounded-full bg-purple-600 hover:bg-purple-700 py-3 text-xs sm:text-sm font-semibold text-white shadow-sm transition-all cursor-pointer flex items-center justify-center gap-1.5"
-                >
-                  <span>Deploy System Like {selectedProject.title}</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSelectedProject(null)}
-                  className="rounded-full bg-slate-100 hover:bg-slate-200 py-3 px-5 text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
-                >
-                  Close
-                </button>
-              </div>
-            </div>
-          </div>,
-          document.body
-        )}
-    </section>
-  );
-}
 
 /* =========================================================================
    DEPLOYMENT PROTOCOL (Minimalist Split: Left Headline & Arrow, Right Folder)
@@ -2413,85 +2140,7 @@ function RealEstateProofOfImpact({ onOpenAudit }: { onOpenAudit: () => void }) {
   );
 }
 
-/* =========================================================================
-   BUILDICY STUDIO (Impressive, Clean, Professional Software Engineering)
-   ========================================================================= */
 
-function BuildicyStudioSection({ onOpenAudit }: { onOpenAudit: () => void }) {
-  const capabilities = [
-    {
-      title: "Custom CRM & Pipelines",
-      desc: "Tailored deal stages, automated routing rules, and custom data schemas.",
-      icon: <Database className="w-5 h-5 text-purple-600" />,
-    },
-    {
-      title: "Branded Client Portals",
-      desc: "Secure hubs for deliverable reviews, asynchronous messaging & project tracking.",
-      icon: <Laptop className="w-5 h-5 text-purple-600" />,
-    },
-    {
-      title: "Internal AI Operations Tools",
-      desc: "Custom agents that summarize calls, parse contracts, and eliminate busywork.",
-      icon: <Bot className="w-5 h-5 text-purple-600" />,
-    },
-    {
-      title: "Full-Stack SaaS / MVP",
-      desc: "Production web applications engineered on modern high-velocity stacks.",
-      icon: <Code2 className="w-5 h-5 text-purple-600" />,
-    },
-  ];
-
-  return (
-    <section
-      id="studio"
-      className="px-6 py-20 md:px-12 md:py-28 bg-[#faf8f5] text-slate-900 border-t border-slate-200"
-    >
-      <div className="mx-auto max-w-[1380px]">
-        {/* Header */}
-        <div className="reveal-blur flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div className="max-w-2xl">
-            <span className="font-mono text-xs font-bold uppercase tracking-wider text-purple-700 block mb-2">
-              Custom Engineering Division
-            </span>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.12]">
-              Need custom software built around your business?
-            </h2>
-            <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
-              Buildicy Studio designs and engineers custom software for businesses that have
-              outgrown generic off-the-shelf tools.
-            </p>
-          </div>
-
-          <button
-            onClick={onOpenAudit}
-            className="rounded-full bg-slate-900 hover:bg-purple-600 text-white px-6 py-3.5 text-xs sm:text-sm font-semibold transition-all shadow-md cursor-pointer shrink-0"
-          >
-            Discuss a Custom Build →
-          </button>
-        </div>
-
-        {/* 4 Impressive Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {capabilities.map((cap, i) => (
-            <div
-              key={cap.title}
-              className="reveal-zoom rounded-3xl p-6 bg-white border border-slate-200 shadow-2xs hover:border-purple-300 hover:shadow-lg transition-all duration-300"
-              style={{ transitionDelay: `${i * 90}ms` }}
-            >
-              <div className="w-10 h-10 rounded-2xl bg-purple-50 flex items-center justify-center mb-4">
-                {cap.icon}
-              </div>
-              <h3 className="font-display text-lg font-bold text-slate-900 mb-2">
-                {cap.title}
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">{cap.desc}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /* =========================================================================
    MINIMALIST FAQ (Concise Answers)
@@ -2939,12 +2588,7 @@ function Footer({ onOpenAudit }: { onOpenAudit?: () => void }) {
             <a href="#protocol" className="hover:text-white transition-colors">
               Protocol
             </a>
-            <Link
-              to="/founders"
-              className="hover:text-white transition-colors text-purple-300 font-semibold"
-            >
-              Founders
-            </Link>
+
             <Link to="/contact" className="hover:text-white transition-colors">
               Contact
             </Link>
