@@ -961,7 +961,7 @@ export function CookieAdminPage() {
                 Zequinia DataHub (Active Now)
               </h3>
               <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Every <code>page_view</code>, identified visitor email (<code>zqpx_visitor_email</code>), and conversion event (<code>audit_submitted</code>, <code>contact_submitted</code>, <code>edutech_enquiry_submitted</code>) streams live to <code>app.zequinia.ai</code> under Pixel ID <code>px_D4ColOIqFtcMxy0yyY1Tdw</code>.
+                Every <code>page_view</code>, identified visitor email (<code>zqpx_visitor_email</code>), and conversion event (<code>audit_submitted</code>, <code>contact_submitted</code>) streams live to <code>app.zequinia.ai</code> under Pixel ID <code>px_D4ColOIqFtcMxy0yyY1Tdw</code>.
               </p>
               <a
                 href="https://app.zequinia.ai"
@@ -981,7 +981,7 @@ export function CookieAdminPage() {
                 hello@buildicy.com Emails
               </h3>
               <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Every Audit, Contact, and EduTech enquiry email automatically includes the visitor&apos;s first landing page, UTM source/medium/campaign, Google/Meta click IDs (<code>gclid</code>/<code>fbclid</code>), external referrer, and page view count.
+                Every Audit and Contact enquiry email automatically includes the visitor&apos;s first landing page, UTM source/medium/campaign, Google/Meta click IDs (<code>gclid</code>/<code>fbclid</code>), external referrer, and page view count.
               </p>
             </div>
 

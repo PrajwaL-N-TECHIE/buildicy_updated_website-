@@ -7,7 +7,7 @@ Allow: /favicon.svg
 Allow: /logo.png
 Allow: /og-image.png
 Allow: /apple-touch-icon.png
-Disallow: /edutech
+Disallow: /admin
 Disallow: /*.docx$
 Disallow: /docs/*.docx$
 Disallow: /api/
@@ -17,7 +17,7 @@ Allow: /
 
 User-agent: Bingbot
 Allow: /
-Disallow: /edutech
+Disallow: /admin
 Disallow: /*.docx$
 Disallow: /docs/*.docx$
 Disallow: /api/
@@ -25,32 +25,32 @@ Disallow: /api/
 # AI Search & Assistant Crawlers (ChatGPT, Perplexity, Claude, Google AI)
 User-agent: OAI-SearchBot
 Allow: /
-Disallow: /edutech
+Disallow: /admin
 Disallow: /api/
 
 User-agent: ChatGPT-User
 Allow: /
-Disallow: /edutech
+Disallow: /admin
 Disallow: /api/
 
 User-agent: GPTBot
 Allow: /
-Disallow: /edutech
+Disallow: /admin
 Disallow: /api/
 
 User-agent: ClaudeBot
 Allow: /
-Disallow: /edutech
+Disallow: /admin
 Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
-Disallow: /edutech
+Disallow: /admin
 Disallow: /api/
 
 User-agent: Google-Extended
 Allow: /
-Disallow: /edutech
+Disallow: /admin
 Disallow: /api/
 
 User-agent: Twitterbot
@@ -61,7 +61,7 @@ Allow: /
 
 User-agent: *
 Allow: /
-Disallow: /edutech
+Disallow: /admin
 Disallow: /*.docx$
 Disallow: /docs/*.docx$
 Disallow: /api/
