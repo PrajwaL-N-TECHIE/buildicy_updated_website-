@@ -244,7 +244,38 @@ export function initCookieCapture(): BuildicyAttribution | null {
     // Ignore
   }
 
+  sendServerTelemetry({
+    type: "pageview",
+    event_name: "page_view",
+    visitor_id: visitorId,
+    page: currentPath,
+    consent: getCookieConsent() ?? "implicit",
+    attribution,
+    lead_context: getLeadPreference(),
+  });
+
   return attribution;
+}
+
+function sendServerTelemetry(body: Record<string, unknown>): void {
+  if (!isBrowser()) return;
+  if (window.location.pathname.startsWith("/admin")) return;
+  if (typeof fetch !== "function") return;
+  if (typeof process !== "undefined" && (process as any).env?.VITEST) return;
+
+  try {
+    void fetch("/api/telemetry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ...body,
+        user_agent: navigator.userAgent || null,
+      }),
+      keepalive: true,
+    }).catch(() => {});
+  } catch {
+    // Ignore network beacon errors
+  }
 }
 
 export function saveLeadPreference(partial: Partial<LeadContextCookie>): void {
@@ -266,6 +297,19 @@ export function saveLeadPreference(partial: Partial<LeadContextCookie>): void {
     updated_at: new Date().toISOString(),
   };
   setCookie(LEAD_CONTEXT_COOKIE_NAME, JSON.stringify(next), 30);
+
+  const attr = getCapturedAttribution();
+  if (attr?.visitor_id) {
+    sendServerTelemetry({
+      type: "consent",
+      event_name: "lead_preference_updated",
+      visitor_id: attr.visitor_id,
+      page: sanitizePath(),
+      consent: getCookieConsent() ?? "implicit",
+      attribution: attr,
+      lead_context: next,
+    });
+  }
 }
 
 export function getLeadPreference(): LeadContextCookie | null {
@@ -291,6 +335,18 @@ export function identifyPixelVisitor(email: string): void {
   } catch {
     // Ignore pixel errors
   }
+
+  const attr = getCapturedAttribution();
+  sendServerTelemetry({
+    type: "identify",
+    event_name: "identify",
+    visitor_id: attr?.visitor_id || getCookie(VISITOR_ID_COOKIE_NAME) || "unknown",
+    email: normalized,
+    page: sanitizePath(),
+    consent: getCookieConsent() ?? "implicit",
+    attribution: attr,
+    lead_context: getLeadPreference(),
+  });
 }
 
 export function trackPixelEvent(
@@ -302,22 +358,36 @@ export function trackPixelEvent(
 
   const attr = getCapturedAttribution();
   const consent = getCookieConsent();
+  const enrichedProps = {
+    ...properties,
+    visitor_id: attr?.visitor_id ?? null,
+    first_landing_page: attr?.first_landing_page ?? null,
+    first_utm_source: attr?.utm_source ?? null,
+    first_utm_medium: attr?.utm_medium ?? null,
+    first_utm_campaign: attr?.utm_campaign ?? null,
+    first_referrer: attr?.referrer ?? null,
+    cookie_consent: consent ?? "implicit",
+  };
   try {
     const zqpx = (window as any).zqpx;
     if (typeof zqpx === "function") {
-      zqpx("track", eventName, {
-        ...properties,
-        visitor_id: attr?.visitor_id ?? null,
-        first_landing_page: attr?.first_landing_page ?? null,
-        first_utm_source: attr?.utm_source ?? null,
-        first_utm_medium: attr?.utm_medium ?? null,
-        first_utm_campaign: attr?.utm_campaign ?? null,
-        first_referrer: attr?.referrer ?? null,
-        cookie_consent: consent ?? "implicit",
-      });
+      zqpx("track", eventName, enrichedProps);
     }
   } catch {
     // Ignore pixel errors
+  }
+
+  if (attr?.visitor_id) {
+    sendServerTelemetry({
+      type: "event",
+      event_name: eventName,
+      visitor_id: attr.visitor_id,
+      page: sanitizePath(),
+      consent: consent ?? "implicit",
+      attribution: attr,
+      lead_context: getLeadPreference(),
+      properties: enrichedProps,
+    });
   }
 }
 

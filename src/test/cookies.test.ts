@@ -14,6 +14,12 @@ import {
   setCookieConsent,
   trackPixelEvent,
 } from "../lib/cookies";
+import {
+  clearMemoryTelemetry,
+  getExpectedAdminPasscode,
+  readTelemetry,
+  recordTelemetry,
+} from "../lib/telemetry-store";
 
 function clearAllTestCookies() {
   for (const part of document.cookie.split(";")) {
@@ -101,5 +107,34 @@ describe("First-Party Cookie Capture & Attribution", () => {
     identifyPixelVisitor("blocked@example.com");
     trackPixelEvent("audit_submitted", {});
     expect(zqpxSpy).not.toHaveBeenCalled();
+  });
+
+  it("records visitor cookie telemetry and enforces admin passcode", async () => {
+    clearMemoryTelemetry();
+    await recordTelemetry({
+      type: "pageview",
+      visitor_id: "v_test_1",
+      page: "/",
+      consent: "accepted",
+      attribution: {
+        first_landing_page: "/",
+        utm_source: "linkedin",
+        utm_campaign: "winter_ads",
+      },
+    });
+    await recordTelemetry({
+      type: "identify",
+      visitor_id: "v_test_1",
+      email: "lead@agency.com",
+      page: "/contact",
+    });
+
+    const data = await readTelemetry();
+    expect(data.visitors).toHaveLength(1);
+    expect(data.visitors[0]?.email).toBe("lead@agency.com");
+    expect(data.visitors[0]?.utm_source).toBe("linkedin");
+    expect(data.events.length).toBeGreaterThanOrEqual(2);
+    expect(getExpectedAdminPasscode({ ADMIN_PANEL_PASSCODE: "secret123" }, false)).toBe("secret123");
+    expect(getExpectedAdminPasscode({}, false)).toBeNull();
   });
 });

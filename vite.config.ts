@@ -5,6 +5,12 @@
 //     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import {
+  getExpectedAdminPasscode,
+  readTelemetry,
+  recordTelemetry,
+  type TelemetryIngestPayload,
+} from "./src/lib/telemetry-store";
 
 export default defineConfig({
   tanstackStart: {
@@ -15,6 +21,58 @@ export default defineConfig({
       {
         name: "audit-api-dev",
         configureServer(server) {
+          server.middlewares.use("/api/telemetry", (req, res) => {
+            if (req.method === "POST") {
+              let body = "";
+              req.on("data", (chunk: Buffer) => {
+                body += chunk.toString();
+              });
+              req.on("end", async () => {
+                try {
+                  const payload = JSON.parse(body || "{}") as TelemetryIngestPayload;
+                  await recordTelemetry(payload, process.env as Record<string, string | undefined>);
+                  res.setHeader("Content-Type", "application/json");
+                  res.statusCode = 200;
+                  res.end(JSON.stringify({ ok: true }));
+                } catch {
+                  res.setHeader("Content-Type", "application/json");
+                  res.statusCode = 400;
+                  res.end(JSON.stringify({ ok: false }));
+                }
+              });
+              return;
+            }
+
+            if (req.method === "GET") {
+              const expected = getExpectedAdminPasscode(
+                process.env as Record<string, string | undefined>,
+                true
+              );
+              const provided = String(req.headers["x-admin-passcode"] || "");
+              if (!expected || provided !== expected) {
+                res.setHeader("Content-Type", "application/json");
+                res.statusCode = 401;
+                res.end(JSON.stringify({ error: "Invalid admin passcode" }));
+                return;
+              }
+              readTelemetry(process.env as Record<string, string | undefined>)
+                .then((data) => {
+                  res.setHeader("Content-Type", "application/json");
+                  res.setHeader("Cache-Control", "no-store");
+                  res.statusCode = 200;
+                  res.end(JSON.stringify({ configured: true, ...data }));
+                })
+                .catch(() => {
+                  res.statusCode = 500;
+                  res.end(JSON.stringify({ error: "Failed to read telemetry" }));
+                });
+              return;
+            }
+
+            res.statusCode = 405;
+            res.end("Method Not Allowed");
+          });
+
           server.middlewares.use("/api/audit", (req, res) => {
             if (req.method !== "POST") {
               res.statusCode = 405;

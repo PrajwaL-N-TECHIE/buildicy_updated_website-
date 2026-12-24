@@ -7,6 +7,12 @@ import {
   generateContactEmailHtml,
   generateCareersEmailHtml,
 } from "./lib/email-templates";
+import {
+  getExpectedAdminPasscode,
+  readTelemetry,
+  recordTelemetry,
+  type TelemetryIngestPayload,
+} from "./lib/telemetry-store";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -63,6 +69,53 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const url = new URL(request.url);
+
+      if (url.pathname === "/api/telemetry") {
+        const envObj = (env ?? {}) as Record<string, string | undefined>;
+        if (request.method === "POST") {
+          try {
+            const payload = (await request.json()) as TelemetryIngestPayload;
+            await recordTelemetry(payload, envObj);
+            return new Response(JSON.stringify({ ok: true }), {
+              status: 200,
+              headers: { "Content-Type": "application/json" },
+            });
+          } catch {
+            return new Response(JSON.stringify({ ok: false }), {
+              status: 400,
+              headers: { "Content-Type": "application/json" },
+            });
+          }
+        }
+
+        if (request.method === "GET") {
+          const expected = getExpectedAdminPasscode(envObj, false);
+          if (!expected) {
+            return new Response(
+              JSON.stringify({ configured: false, error: "ADMIN_PANEL_PASSCODE not configured" }),
+              { status: 503, headers: { "Content-Type": "application/json" } }
+            );
+          }
+          const provided = request.headers.get("x-admin-passcode") || "";
+          if (provided !== expected) {
+            return new Response(JSON.stringify({ error: "Invalid admin passcode" }), {
+              status: 401,
+              headers: { "Content-Type": "application/json" },
+            });
+          }
+          const data = await readTelemetry(envObj);
+          return new Response(JSON.stringify({ configured: true, ...data }), {
+            status: 200,
+            headers: {
+              "Content-Type": "application/json",
+              "Cache-Control": "no-store",
+            },
+          });
+        }
+
+        return new Response("Method Not Allowed", { status: 405 });
+      }
+
       if (request.method === "POST" && url.pathname === "/api/audit") {
         try {
           const data = (await request.json()) as AuditPayloadData;
