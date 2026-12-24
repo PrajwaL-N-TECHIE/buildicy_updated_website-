@@ -507,3 +507,88 @@
 .animate-founders-sheen {
   animation: founders-sheen 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
 }
+
+/* ---------- Festive Winter & Aurora Editorial Accents ---------- */
+@keyframes festiveAuroraDrift {
+  0%, 100% {
+    transform: translate3d(-3%, 0, 0) scale(1);
+    opacity: 0.48;
+  }
+  50% {
+    transform: translate3d(3%, 10px, 0) scale(1.06);
+    opacity: 0.72;
+  }
+}
+
+.festive-aurora {
+  background:
+    radial-gradient(ellipse 65% 75% at 22% 35%, rgba(168, 85, 247, 0.24) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 70% at 78% 30%, rgba(56, 189, 248, 0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 45% 60% at 52% 20%, rgba(251, 191, 36, 0.08) 0%, transparent 70%);
+  filter: blur(36px);
+  animation: festiveAuroraDrift 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes frostTwinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.8) rotate(0deg);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.18) rotate(18deg);
+  }
+}
+
+.frost-twinkle {
+  animation: frostTwinkle 4.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes festiveSheenSweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  38%, 100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+.festive-badge-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.festive-badge-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.75) 50%,
+    transparent 100%
+  );
+  animation: festiveSheenSweep 6.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+.festive-frost-line {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(147, 51, 234, 0.22) 25%,
+    rgba(192, 132, 252, 0.45) 50%,
+    rgba(147, 51, 234, 0.22) 75%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-aurora,
+  .frost-twinkle,
+  .festive-badge-shimmer::after {
+    animation: none !important;
+  }
+}

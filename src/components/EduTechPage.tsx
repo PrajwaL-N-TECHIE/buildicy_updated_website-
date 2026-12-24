@@ -11,6 +11,7 @@ import {
   X,
 } from "lucide-react";
 import { Navbar } from "./Navbar";
+import { getBrandLogoSrc, useChristmasMode } from "../lib/festive";
 import { AuditBookingModal } from "./AuditBookingModal";
 import { generateContactEmailHtml } from "../lib/email-templates";
 import {
@@ -345,6 +346,7 @@ const WHATSAPP_EDUTECH_URL = `https://wa.me/919150890205?text=${encodeURICompone
 )}`;
 
 export function EduTechPage() {
+  const christmasMode = useChristmasMode();
   const [auditModalOpen, setAuditModalOpen] = useState(false);
   const [activeOfferingId, setActiveOfferingId] = useState<string>(CORE_OFFERINGS[0].id);
   const [selectedDispatch, setSelectedDispatch] = useState<EditorialDispatch | null>(null);
@@ -732,7 +734,7 @@ export function EduTechPage() {
               <div className="flex flex-wrap items-center gap-4 sm:gap-6">
                 <div className="flex items-center gap-2.5">
                   <img
-                    src="/logo.png"
+                    src={getBrandLogoSrc(christmasMode)}
                     alt="Buildicy"
                     width={40}
                     height={36}

@@ -1,5 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { SnowflakeGlyph } from "./FestiveSnowfall";
+import {
+  getBrandLogoSrc,
+  getFestiveSnowEnabled,
+  subscribeFestiveSnow,
+  toggleFestiveSnow,
+  useChristmasMode,
+} from "../lib/festive";
 
 export function Arrow({ className = "" }: { className?: string }) {
   return (
@@ -23,6 +31,13 @@ interface NavbarProps {
 
 export function Navbar({ onOpenAudit, activeRoute }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [snowEnabled, setSnowEnabled] = useState<boolean>(true);
+  const christmasMode = useChristmasMode();
+
+  useEffect(() => {
+    setSnowEnabled(getFestiveSnowEnabled());
+    return subscribeFestiveSnow((next) => setSnowEnabled(next));
+  }, []);
 
   useEffect(() => {
     const handleResize = () => {
@@ -57,7 +72,7 @@ export function Navbar({ onOpenAudit, activeRoute }: NavbarProps) {
       <div className="mx-auto flex h-20 max-w-[1400px] items-center justify-between px-6 md:px-10">
         <Link to="/" className="flex items-center gap-3 group">
           <img
-            src="/logo.png"
+            src={getBrandLogoSrc(christmasMode)}
             alt="Buildicy Logo"
             width="48"
             height="48"
@@ -125,8 +140,34 @@ export function Navbar({ onOpenAudit, activeRoute }: NavbarProps) {
           </Link>
         </nav>
 
-        {/* Right CTA + Mobile Toggle */}
+        {/* Right CTA + Festive Snow Toggle + Mobile Toggle */}
         <div className="flex items-center gap-2 sm:gap-3">
+          {christmasMode && (
+            <button
+              type="button"
+              onClick={() => toggleFestiveSnow()}
+              aria-label={snowEnabled ? "Pause winter snowfall" : "Enable winter snowfall"}
+              aria-pressed={snowEnabled}
+              title={snowEnabled ? "Winter Snow: On (click to pause)" : "Winter Snow: Off (click to enable)"}
+              className={`group relative flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border transition-all cursor-pointer shrink-0 ${
+                snowEnabled
+                  ? "border-purple-200 bg-purple-50/90 text-purple-700 shadow-[0_0_16px_rgba(147,51,234,0.16)] hover:bg-purple-100"
+                  : "border-slate-200 bg-white/80 text-slate-400 hover:border-slate-300 hover:text-slate-700"
+              }`}
+            >
+              <SnowflakeGlyph
+                className={`w-4 h-4 transition-transform duration-700 ${
+                  snowEnabled ? "group-hover:rotate-90" : "opacity-65"
+                }`}
+              />
+              {snowEnabled && (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-purple-500 shadow-[0_0_6px_#a855f7]"
+                />
+              )}
+            </button>
+          )}
           <button
             onClick={handleAuditClick}
             className="group inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-slate-900 px-3.5 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-semibold text-white transition-all hover:bg-purple-600 hover:shadow-lg cursor-pointer shrink-0"
@@ -155,6 +196,10 @@ export function Navbar({ onOpenAudit, activeRoute }: NavbarProps) {
         </div>
       </div>
 
+      {/* Subtle frosted winter edge accent */}
+      {christmasMode && (
+        <div aria-hidden="true" className="festive-frost-line h-px w-full opacity-80" />
+      )}
     </header>
 
       {/* Mobile Drawer */}

@@ -32,6 +32,8 @@ import {
 import { HeroTypewriter } from "../components/HeroTypewriter";
 import { AuditBookingModal } from "../components/AuditBookingModal";
 import { Navbar } from "../components/Navbar";
+import { FrostStarfield, SnowflakeGlyph } from "../components/FestiveSnowfall";
+import { getBrandLogoSrc, useChristmasMode } from "../lib/festive";
 import { saveLeadPreference, trackPixelEvent } from "../lib/cookies";
 import FolderFloat from "../components/FolderFloat";
 import {
@@ -697,6 +699,7 @@ function Nav({ onOpenAudit }: { onOpenAudit: () => void }) {
 
 function Hero({ onOpenAudit }: { onOpenAudit: () => void }) {
   const isDesktop = useIsDesktop();
+  const christmasMode = useChristmasMode();
 
   return (
     <section
@@ -704,11 +707,20 @@ function Hero({ onOpenAudit }: { onOpenAudit: () => void }) {
       className="relative min-h-[92vh] w-full bg-[#faf8f5] text-slate-900 flex flex-col justify-center overflow-hidden px-6 pt-36 pb-20 md:px-12 lg:px-16"
     >
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(168,85,247,0.10)_0%,rgba(99,102,241,0.03)_40%,#faf8f5_75%)] pointer-events-none" />
+      {christmasMode && (
+        <div className="absolute -top-24 left-1/4 w-[520px] h-[280px] rounded-full bg-[radial-gradient(circle,rgba(192,132,252,0.14)_0%,rgba(147,197,253,0.08)_45%,transparent_72%)] blur-2xl pointer-events-none" />
+      )}
       <div className="cinematic-noise opacity-30" />
 
       <div className="relative z-10 mx-auto w-full max-w-[1400px] grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left Column: Outcome Headline, Subheadline & Primary CTA */}
         <div className="lg:col-span-8 order-1 flex flex-col justify-center items-start text-left max-w-3xl pl-0 sm:pl-8 lg:pl-12 mt-4 lg:mt-16 reveal-left">
+          {christmasMode && (
+            <div className="festive-badge-shimmer mb-5 inline-flex items-center gap-2 rounded-full border border-purple-200/80 bg-white/85 px-3.5 py-1.5 text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-purple-800 shadow-[0_6px_20px_-6px_rgba(147,51,234,0.18)] backdrop-blur-md">
+              <SnowflakeGlyph className="w-3.5 h-3.5 text-purple-600" />
+              <span>Holiday Edition · 14-Day Q1 Readiness</span>
+            </div>
+          )}
           <h1 className="font-sans text-[clamp(2.2rem,5.4vw,5.2rem)] leading-[1.12] tracking-tight text-slate-900 font-extrabold text-left animate-in fade-in duration-500">
             Stop losing warm leads to{" "}
             <span className="inline-block text-purple-700 whitespace-normal sm:whitespace-nowrap break-words align-bottom">
@@ -3227,6 +3239,7 @@ function ResourcesSection() {
    ========================================================================= */
 
 function AuditBanner({ onOpenAudit }: { onOpenAudit: () => void }) {
+  const christmasMode = useChristmasMode();
   return (
     <section className="bg-gradient-to-b from-[#180a33] via-[#0f0421] to-[#070110] text-white relative overflow-hidden border-y border-purple-600/40 py-20 sm:py-28">
       {/* Radiant atmospheric violet mesh lighting */}
@@ -3234,6 +3247,7 @@ function AuditBanner({ onOpenAudit }: { onOpenAudit: () => void }) {
       <div className="absolute bottom-0 inset-x-0 h-80 bg-[radial-gradient(ellipse_80%_60%_at_50%_100%,rgba(147,51,234,0.25)_0%,transparent_70%)] pointer-events-none" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-purple-600/20 blur-[130px] rounded-full pointer-events-none" />
       <div className="absolute inset-0 opacity-[0.035] bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
+      {christmasMode && <FrostStarfield />}
 
       {/* Main Banner Content */}
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 md:px-12">
@@ -3296,6 +3310,7 @@ function AuditBanner({ onOpenAudit }: { onOpenAudit: () => void }) {
    ========================================================================= */
 
 function Footer({ onOpenAudit }: { onOpenAudit?: () => void }) {
+  const christmasMode = useChristmasMode();
   return (
     <footer
       id="contact"
@@ -3309,6 +3324,7 @@ function Footer({ onOpenAudit }: { onOpenAudit?: () => void }) {
       {/* Subtle atmospheric ambient glow matching deep night ocean */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgba(168,85,247,0.12)_0%,rgba(59,130,246,0.06)_40%,transparent_75%)] pointer-events-none" />
       <div className="absolute inset-0 opacity-[0.035] bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
+      {christmasMode && <FrostStarfield />}
 
       {/* Subtle twilight ocean mist line in the distance */}
       <div
@@ -3342,7 +3358,7 @@ function Footer({ onOpenAudit }: { onOpenAudit?: () => void }) {
             {/* Actual Logo & Studio Tag */}
             <div className="flex items-center gap-3.5">
               <img
-                src="/logo.png"
+                src={getBrandLogoSrc(christmasMode)}
                 alt="Buildicy Logo"
                 loading="lazy"
                 decoding="async"

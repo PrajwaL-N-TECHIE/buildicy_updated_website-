@@ -61,6 +61,19 @@ export interface TelemetryIngestPayload {
 const MAX_VISITORS = 500;
 const MAX_EVENTS = 1000;
 const KV_KEY = "buildicy:telemetry:v1";
+const SITE_SETTINGS_KV_KEY = "buildicy:site_settings:v1";
+
+export interface SiteSettings {
+  christmasMode: boolean;
+  updatedAt: string;
+}
+
+const DEFAULT_SITE_SETTINGS: SiteSettings = {
+  christmasMode: true,
+  updatedAt: new Date(0).toISOString(),
+};
+
+let siteSettingsMemory: SiteSettings = { ...DEFAULT_SITE_SETTINGS };
 
 const memoryStore: {
   visitors: Map<string, TelemetryVisitorRecord>;
@@ -268,4 +281,71 @@ export function getExpectedAdminPasscode(
 export function clearMemoryTelemetry(): void {
   memoryStore.visitors.clear();
   memoryStore.events = [];
+}
+
+export async function readSiteSettings(
+  env?: Record<string, string | undefined>
+): Promise<SiteSettings & { persistence: "kv" | "memory" }> {
+  const kv = getKvConfig(env);
+  if (kv) {
+    try {
+      const res = await fetch(`${kv.url}/get/${encodeURIComponent(SITE_SETTINGS_KV_KEY)}`, {
+        headers: { Authorization: `Bearer ${kv.token}` },
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { result?: string | null };
+        if (data?.result) {
+          const parsed = JSON.parse(data.result) as Partial<SiteSettings>;
+          if (typeof parsed.christmasMode === "boolean") {
+            return {
+              christmasMode: parsed.christmasMode,
+              updatedAt: parsed.updatedAt || new Date().toISOString(),
+              persistence: "kv",
+            };
+          }
+        }
+        return { ...siteSettingsMemory, persistence: "kv" };
+      }
+    } catch {
+      // Fall back to memory settings
+    }
+  }
+  return { ...siteSettingsMemory, persistence: "memory" };
+}
+
+export async function writeSiteSettings(
+  christmasMode: boolean,
+  env?: Record<string, string | undefined>
+): Promise<SiteSettings & { persistence: "kv" | "memory" }> {
+  const updated: SiteSettings = {
+    christmasMode: Boolean(christmasMode),
+    updatedAt: new Date().toISOString(),
+  };
+  siteSettingsMemory = updated;
+
+  const kv = getKvConfig(env);
+  if (kv) {
+    try {
+      await fetch(`${kv.url}/set/${encodeURIComponent(SITE_SETTINGS_KV_KEY)}`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${kv.token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(JSON.stringify(updated)),
+      });
+      return { ...updated, persistence: "kv" };
+    } catch {
+      // Non-fatal fallback to memory settings
+    }
+  }
+
+  return { ...updated, persistence: "memory" };
+}
+
+export function resetSiteSettingsMemory(christmasMode = true): void {
+  siteSettingsMemory = {
+    christmasMode,
+    updatedAt: new Date(0).toISOString(),
+  };
 }

@@ -7,8 +7,10 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import {
   getExpectedAdminPasscode,
+  readSiteSettings,
   readTelemetry,
   recordTelemetry,
+  writeSiteSettings,
   type TelemetryIngestPayload,
 } from "./src/lib/telemetry-store";
 
@@ -21,6 +23,63 @@ export default defineConfig({
       {
         name: "audit-api-dev",
         configureServer(server) {
+          server.middlewares.use("/api/site-settings", (req, res) => {
+            const envObj = process.env as Record<string, string | undefined>;
+            if (req.method === "GET") {
+              readSiteSettings(envObj)
+                .then((settings) => {
+                  res.setHeader("Content-Type", "application/json");
+                  res.setHeader("Cache-Control", "no-store");
+                  res.statusCode = 200;
+                  res.end(JSON.stringify({ ok: true, ...settings }));
+                })
+                .catch(() => {
+                  res.statusCode = 500;
+                  res.end(JSON.stringify({ error: "Failed to read site settings" }));
+                });
+              return;
+            }
+
+            if (req.method === "POST") {
+              const expected = getExpectedAdminPasscode(envObj, true);
+              const provided = String(req.headers["x-admin-passcode"] || "");
+              if (!expected || provided !== expected) {
+                res.setHeader("Content-Type", "application/json");
+                res.statusCode = 401;
+                res.end(JSON.stringify({ error: "Invalid admin passcode" }));
+                return;
+              }
+              let body = "";
+              req.on("data", (chunk: Buffer) => {
+                body += chunk.toString();
+              });
+              req.on("end", async () => {
+                try {
+                  const parsed = JSON.parse(body || "{}") as { christmasMode?: unknown };
+                  if (typeof parsed?.christmasMode !== "boolean") {
+                    res.setHeader("Content-Type", "application/json");
+                    res.statusCode = 400;
+                    res.end(JSON.stringify({ error: "Invalid christmasMode payload" }));
+                    return;
+                  }
+                  const saved = await writeSiteSettings(parsed.christmasMode, envObj);
+                  res.setHeader("Content-Type", "application/json");
+                  res.setHeader("Cache-Control", "no-store");
+                  res.statusCode = 200;
+                  res.end(JSON.stringify({ ok: true, ...saved }));
+                } catch {
+                  res.setHeader("Content-Type", "application/json");
+                  res.statusCode = 400;
+                  res.end(JSON.stringify({ error: "Invalid JSON payload" }));
+                }
+              });
+              return;
+            }
+
+            res.statusCode = 405;
+            res.end("Method Not Allowed");
+          });
+
           server.middlewares.use("/api/telemetry", (req, res) => {
             if (req.method === "POST") {
               let body = "";

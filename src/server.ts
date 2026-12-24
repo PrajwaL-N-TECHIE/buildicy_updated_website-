@@ -9,8 +9,10 @@ import {
 } from "./lib/email-templates";
 import {
   getExpectedAdminPasscode,
+  readSiteSettings,
   readTelemetry,
   recordTelemetry,
+  writeSiteSettings,
   type TelemetryIngestPayload,
 } from "./lib/telemetry-store";
 
@@ -69,6 +71,61 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const url = new URL(request.url);
+
+      if (url.pathname === "/api/site-settings") {
+        const envObj = (env ?? {}) as Record<string, string | undefined>;
+        if (request.method === "GET") {
+          const settings = await readSiteSettings(envObj);
+          return new Response(JSON.stringify({ ok: true, ...settings }), {
+            status: 200,
+            headers: {
+              "Content-Type": "application/json",
+              "Cache-Control": "no-store",
+            },
+          });
+        }
+
+        if (request.method === "POST") {
+          const expected = getExpectedAdminPasscode(envObj, false);
+          if (!expected) {
+            return new Response(
+              JSON.stringify({ configured: false, error: "ADMIN_PANEL_PASSCODE not configured" }),
+              { status: 503, headers: { "Content-Type": "application/json" } }
+            );
+          }
+          const provided = request.headers.get("x-admin-passcode") || "";
+          if (provided !== expected) {
+            return new Response(JSON.stringify({ error: "Invalid admin passcode" }), {
+              status: 401,
+              headers: { "Content-Type": "application/json" },
+            });
+          }
+          try {
+            const body = (await request.json()) as { christmasMode?: unknown };
+            if (typeof body?.christmasMode !== "boolean") {
+              return new Response(JSON.stringify({ error: "Invalid christmasMode payload" }), {
+                status: 400,
+                headers: { "Content-Type": "application/json" },
+              });
+            }
+            const saved = await writeSiteSettings(body.christmasMode, envObj);
+            return new Response(JSON.stringify({ ok: true, ...saved }), {
+              status: 200,
+              headers: {
+                "Content-Type": "application/json",
+                "Cache-Control": "no-store",
+              },
+            });
+          } catch {
+            return new Response(JSON.stringify({ error: "Invalid JSON payload" }), {
+              status: 400,
+              headers: { "Content-Type": "application/json" },
+            });
+          }
+        }
+
+        return new Response("Method Not Allowed", { status: 405 });
+      }
 
       if (url.pathname === "/api/telemetry") {
         const envObj = (env ?? {}) as Record<string, string | undefined>;

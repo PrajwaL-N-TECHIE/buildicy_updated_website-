@@ -14,7 +14,9 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { initCookieCapture } from "../lib/cookies";
+import { syncChristmasModeFromServer, useChristmasMode } from "../lib/festive";
 import { CookieConsentBanner } from "../components/CookieConsentBanner";
+import { FestiveSnowfall } from "../components/FestiveSnowfall";
 import { Toaster } from "../components/ui/sonner";
 
 function NotFoundComponent() {
@@ -299,6 +301,11 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const christmasMode = useChristmasMode();
+
+  useEffect(() => {
+    void syncChristmasModeFromServer();
+  }, []);
 
   useEffect(() => {
     initCookieCapture();
@@ -306,6 +313,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <FestiveSnowfall disabled={pathname.startsWith("/admin") || !christmasMode} />
       <Outlet />
       <CookieConsentBanner />
       <Toaster richColors position="top-right" />
