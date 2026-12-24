@@ -1,9 +1,22 @@
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, Shield, Lock, FileCode2, Cpu, EyeOff, Server, HelpCircle, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, Shield, Lock, FileCode2, Cpu, EyeOff, Server, HelpCircle, ArrowUpRight, Cookie } from "lucide-react";
 import { Navbar } from "./Navbar";
+import {
+  getCookieConsent,
+  setCookieConsent,
+  subscribeCookieConsent,
+  type CookieConsentStatus,
+} from "../lib/cookies";
 
 export function PrivacyPolicyPage() {
-  const lastUpdated = "November 2026";
+  const lastUpdated = "December 2026";
+  const [consent, setConsent] = useState<CookieConsentStatus | null>(null);
+
+  useEffect(() => {
+    setConsent(getCookieConsent());
+    return subscribeCookieConsent(setConsent);
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#faf8f5] text-slate-900 selection:bg-purple-100 selection:text-purple-900">
@@ -148,14 +161,94 @@ export function PrivacyPolicyPage() {
             </div>
           </section>
 
-          {/* Section 5: Third-Party Infrastructure */}
+          {/* Section 5: Cookies, Pixels & Attribution */}
+          <section id="cookies" className="rounded-3xl border border-slate-200 bg-white p-7 sm:p-9 shadow-xs">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="p-2.5 rounded-2xl bg-purple-50 text-purple-700">
+                <Cookie className="h-5 w-5" />
+              </div>
+              <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900">
+                5. Cookies, Pixel Analytics &amp; What We Capture
+              </h2>
+            </div>
+            <div className="text-sm sm:text-base text-slate-600 leading-relaxed space-y-4 font-normal">
+              <p>
+                We use lightweight first-party cookies and our web analytics pixel (<code>app.zequinia.ai/pixel.js</code>) to understand which campaigns bring inquiries, remember your industry/system selection, and prevent spam. We never sell cookie data or build third-party ad-retargeting profiles without consent.
+              </p>
+              <div className="overflow-x-auto rounded-2xl border border-slate-200/80">
+                <table className="w-full text-left text-xs font-mono">
+                  <thead className="bg-slate-50 text-slate-700 border-b border-slate-200">
+                    <tr>
+                      <th className="px-4 py-3">Cookie / Key</th>
+                      <th className="px-4 py-3">What It Captures</th>
+                      <th className="px-4 py-3">Retention</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-slate-600">
+                    <tr>
+                      <td className="px-4 py-3 font-semibold text-slate-900">buildicy_cookie_consent</td>
+                      <td className="px-4 py-3 font-sans">Your consent choice (<code>accepted</code> or <code>essential</code>).</td>
+                      <td className="px-4 py-3">180 days</td>
+                    </tr>
+                    <tr>
+                      <td className="px-4 py-3 font-semibold text-slate-900">buildicy_vid</td>
+                      <td className="px-4 py-3 font-sans">Random anonymous visitor ID (no PII).</td>
+                      <td className="px-4 py-3">180 days</td>
+                    </tr>
+                    <tr>
+                      <td className="px-4 py-3 font-semibold text-slate-900">buildicy_attribution</td>
+                      <td className="px-4 py-3 font-sans">First/last landing path, external referrer, UTM tags (source/medium/campaign/term/content), ad click IDs (gclid/fbclid/msclkid/li_fat_id), visit count, language, timezone.</td>
+                      <td className="px-4 py-3">90 days</td>
+                    </tr>
+                    <tr>
+                      <td className="px-4 py-3 font-semibold text-slate-900">buildicy_lead_context</td>
+                      <td className="px-4 py-3 font-sans">Last selected industry filter &amp; system package on the site.</td>
+                      <td className="px-4 py-3">30 days</td>
+                    </tr>
+                    <tr>
+                      <td className="px-4 py-3 font-semibold text-slate-900">zqpx_visitor_email / zqpx_anonymous_id / zqpx_session_id</td>
+                      <td className="px-4 py-3 font-sans">Pixel session &amp; page-view events; visitor email only after form submission or <code>?email=</code> query link.</td>
+                      <td className="px-4 py-3">Session / 90 days</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-[#faf8f5] border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="text-xs font-mono text-slate-600">
+                  Current Preference:{" "}
+                  <strong className="text-slate-900 uppercase">
+                    {consent ?? "Accepted (Default)"}
+                  </strong>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setCookieConsent("accepted")}
+                    className="rounded-full bg-slate-900 hover:bg-purple-600 px-4 py-1.5 text-xs font-semibold text-white transition-colors cursor-pointer"
+                  >
+                    Accept All
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCookieConsent("essential")}
+                    className="rounded-full border border-slate-300 bg-white hover:bg-slate-100 px-4 py-1.5 text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
+                  >
+                    Essential Only (Clear Tracking)
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Section 6: Third-Party Infrastructure */}
           <section className="rounded-3xl border border-slate-200 bg-white p-7 sm:p-9 shadow-xs">
             <div className="flex items-center gap-3 mb-4">
               <div className="p-2.5 rounded-2xl bg-purple-50 text-purple-700">
                 <Server className="h-5 w-5" />
               </div>
               <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900">
-                5. Third-Party Infrastructure
+                6. Third-Party Infrastructure
               </h2>
             </div>
             <div className="text-sm sm:text-base text-slate-600 leading-relaxed space-y-3 font-normal">
@@ -173,14 +266,14 @@ export function PrivacyPolicyPage() {
             </div>
           </section>
 
-          {/* Section 6: Data Rights & Contact */}
+          {/* Section 7: Data Rights & Contact */}
           <section className="rounded-3xl border border-slate-200 bg-white p-7 sm:p-9 shadow-xs">
             <div className="flex items-center gap-3 mb-4">
               <div className="p-2.5 rounded-2xl bg-purple-50 text-purple-700">
                 <HelpCircle className="h-5 w-5" />
               </div>
               <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900">
-                6. Your Rights & Contact Details
+                7. Your Rights &amp; Contact Details
               </h2>
             </div>
             <div className="text-sm sm:text-base text-slate-600 leading-relaxed space-y-4 font-normal">

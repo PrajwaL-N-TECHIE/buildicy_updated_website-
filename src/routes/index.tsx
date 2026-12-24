@@ -32,6 +32,7 @@ import {
 import { HeroTypewriter } from "../components/HeroTypewriter";
 import { AuditBookingModal } from "../components/AuditBookingModal";
 import { Navbar } from "../components/Navbar";
+import { saveLeadPreference, trackPixelEvent } from "../lib/cookies";
 import FolderFloat from "../components/FolderFloat";
 import {
   PORTAL_ITEMS,
@@ -596,6 +597,14 @@ function Index() {
   const handleOpenAudit = (pkg?: string, market?: string) => {
     setSelectedAuditPkg(pkg || null);
     if (market) setSelectedMarket(market);
+    saveLeadPreference({
+      ...(pkg ? { selected_package: pkg } : {}),
+      ...(market ? { market } : {}),
+    });
+    trackPixelEvent("audit_modal_opened", {
+      package: pkg || "default",
+      market: market || selectedMarket,
+    });
     setAuditModalOpen(true);
   };
 
@@ -2151,7 +2160,11 @@ export function AIGrowthSystemsPackages({
                 <button
                   key={ind}
                   type="button"
-                  onClick={() => setSelectedIndustry(ind)}
+                  onClick={() => {
+                    setSelectedIndustry(ind);
+                    saveLeadPreference({ selected_industry: ind });
+                    trackPixelEvent("industry_selected", { industry: ind });
+                  }}
                   className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer whitespace-nowrap border ${
                     isSelected
                       ? "bg-slate-900 border-slate-900 text-white shadow-2xs"

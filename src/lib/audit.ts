@@ -1,4 +1,10 @@
 import { generateAuditEmailHtml } from "./email-templates";
+import {
+  formatAttributionSummary,
+  getCapturedAttribution,
+  identifyPixelVisitor,
+  trackPixelEvent,
+} from "./cookies";
 
 export interface AuditBookingPayload {
   name: string;
@@ -22,10 +28,23 @@ export const WEB3FORMS_ACCESS_KEY =
  * with localStorage backup and /api/audit fallback.
  */
 export async function sendAuditRequest(payload: AuditBookingPayload): Promise<{ success: boolean }> {
+  // 0. Identify visitor in pixel & capture attribution context
+  identifyPixelVisitor(payload.email);
+  trackPixelEvent("audit_submitted", {
+    service: payload.serviceNeeded,
+    market: payload.market,
+    businessName: payload.businessName || null,
+  });
+  const attr = getCapturedAttribution();
+  const attributionSummary = formatAttributionSummary();
+  const enrichedNotes = [payload.notes, `[Attribution] ${attributionSummary}`]
+    .filter(Boolean)
+    .join(" | ");
+
   // 1. Immediately store to localStorage so lead data is permanently saved on device
   try {
     const existing = JSON.parse(localStorage.getItem("buildicy_audits") || "[]");
-    existing.push({ ...payload, timestamp: Date.now() });
+    existing.push({ ...payload, attribution: attr, timestamp: Date.now() });
     localStorage.setItem("buildicy_audits", JSON.stringify(existing));
   } catch (e) {
     console.warn("Storage warning:", e);
@@ -50,7 +69,11 @@ export async function sendAuditRequest(payload: AuditBookingPayload): Promise<{ 
         business: payload.businessName || "Not specified",
         system: payload.serviceNeeded,
         market: payload.market,
-        message: payload.notes || "None provided",
+        message: enrichedNotes || "None provided",
+        utm_source: attr?.utm_source || "",
+        utm_campaign: attr?.utm_campaign || "",
+        landing_page: attr?.first_landing_page || "",
+        visitor_id: attr?.visitor_id || "",
       }),
     });
 
@@ -71,7 +94,10 @@ export async function sendAuditRequest(payload: AuditBookingPayload): Promise<{ 
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(payload),
+      body: JSON.stringify({
+        ...payload,
+        notes: enrichedNotes,
+      }),
     });
 
     if (response.ok) {
@@ -103,7 +129,7 @@ export async function sendAuditRequest(payload: AuditBookingPayload): Promise<{ 
             phone: payload.phone,
             serviceNeeded: payload.serviceNeeded,
             market: payload.market,
-            notes: payload.notes,
+            notes: enrichedNotes,
             submittedAt: new Date().toLocaleString(),
           }),
         }),

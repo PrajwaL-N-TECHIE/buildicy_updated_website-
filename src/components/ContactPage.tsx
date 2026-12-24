@@ -2,6 +2,12 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { generateContactEmailHtml } from "../lib/email-templates";
+import {
+  formatAttributionSummary,
+  getCapturedAttribution,
+  identifyPixelVisitor,
+  trackPixelEvent,
+} from "../lib/cookies";
 import { Navbar } from "./Navbar";
 import {
   ArrowLeft,
@@ -97,6 +103,12 @@ export function ContactPage() {
 
     setIsSubmitting(true);
 
+    identifyPixelVisitor(email);
+    trackPixelEvent("contact_submitted", { service: selectedNeed });
+    const attr = getCapturedAttribution();
+    const attributionSummary = formatAttributionSummary();
+    const enrichedMessage = `${message}\n\n[Attribution] ${attributionSummary}`;
+
     const payload = {
       _subject: `New Project Inquiry from ${name} (${selectedNeed})`,
       _template: "table",
@@ -104,7 +116,8 @@ export function ContactPage() {
       client_name: name,
       client_email: email,
       service_needed: selectedNeed,
-      message: message,
+      message: enrichedMessage,
+      attribution: attr,
       submitted_at: new Date().toLocaleString(),
     };
 
@@ -115,7 +128,7 @@ export function ContactPage() {
     fd.append("client_name", name);
     fd.append("client_email", email);
     fd.append("service_needed", selectedNeed);
-    fd.append("message", message);
+    fd.append("message", enrichedMessage);
     fd.append("submitted_at", new Date().toLocaleString());
 
     try {
@@ -136,7 +149,11 @@ export function ContactPage() {
           email,
           replyto: email,
           service: selectedNeed,
-          message,
+          message: enrichedMessage,
+          utm_source: attr?.utm_source || "",
+          utm_campaign: attr?.utm_campaign || "",
+          landing_page: attr?.first_landing_page || "",
+          visitor_id: attr?.visitor_id || "",
         }),
       }).catch(() => null);
 

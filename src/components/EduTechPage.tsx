@@ -14,6 +14,11 @@ import { Navbar } from "./Navbar";
 import { AuditBookingModal } from "./AuditBookingModal";
 import { generateContactEmailHtml } from "../lib/email-templates";
 import {
+  formatAttributionSummary,
+  identifyPixelVisitor,
+  trackPixelEvent,
+} from "../lib/cookies";
+import {
   AgentSparkLogo,
   CloudAwsLogo,
   DockerLogo,
@@ -475,12 +480,19 @@ export function EduTechPage() {
     }
 
     setIsSubmitting(true);
+    identifyPixelVisitor(email);
+    trackPixelEvent("edutech_enquiry_submitted", {
+      institution,
+      programType,
+    });
+
     const composedMessage = [
       `Institution: ${institution}`,
       roleOrDept ? `Department / Role: ${roleOrDept}` : null,
       phone ? `Phone / WhatsApp: ${phone}` : null,
       `Program Interest: ${programType}`,
       message.trim() ? `\nNotes:\n${message.trim()}` : null,
+      `\n[Attribution] ${formatAttributionSummary()}`,
     ]
       .filter(Boolean)
       .join("\n");

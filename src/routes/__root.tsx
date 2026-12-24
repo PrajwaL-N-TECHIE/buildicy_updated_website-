@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -12,6 +13,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { initCookieCapture } from "../lib/cookies";
+import { CookieConsentBanner } from "../components/CookieConsentBanner";
 import { Toaster } from "../components/ui/sonner";
 
 function NotFoundComponent() {
@@ -126,8 +129,8 @@ const SCHEMA_ORG_JSON = {
         "@id": "https://www.buildicy.com/#logo",
         "url": "https://www.buildicy.com/logo.png",
         "caption": "Buildicy AI Studio Logo",
-        "width": 523,
-        "height": 477,
+        "width": 512,
+        "height": 512,
       },
       "image": "https://www.buildicy.com/og-image.png",
       "description":
@@ -295,10 +298,16 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  useEffect(() => {
+    initCookieCapture();
+  }, [pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />
+      <CookieConsentBanner />
       <Toaster richColors position="top-right" />
     </QueryClientProvider>
   );
