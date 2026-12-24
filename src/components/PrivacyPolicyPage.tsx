@@ -240,9 +240,6 @@ export function PrivacyPolicyPage() {
             <Link to="/contact" className="hover:text-slate-900 transition-colors">
               Contact
             </Link>
-            <Link to="/founders" className="hover:text-slate-900 transition-colors">
-              Founders
-            </Link>
             <a
               href="https://wa.me/919150890205"
               target="_blank"

@@ -1481,9 +1481,6 @@ export function EduTechPage() {
             <Link to="/" className="hover:text-purple-600 transition-colors">
               Studio Home
             </Link>
-            <Link to="/founders" className="hover:text-purple-600 transition-colors">
-              Founders
-            </Link>
             <Link to="/contact" className="hover:text-purple-600 transition-colors">
               Contact
             </Link>
