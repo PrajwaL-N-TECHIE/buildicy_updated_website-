@@ -37,8 +37,7 @@ Buildicy is an adaptable platform configured around each business's workflow —
 ## Primary Pages
 
 - [Buildicy AI Growth Systems (Home)](https://www.buildicy.com/): Product overview, interactive demo, Starter/Growth/Scale tiers, industry examples, feature comparison matrix, and FAQs.
-- [Book a Free 30-Min AI Growth Audit / Contact](https://www.buildicy.com/contact): Reach the founders or request an audit and tailored quote.
-- [Founders & Leadership](https://www.buildicy.com/founders): Background on Prajwal N (CEO) and Mayur P (CTO).
+- [Book a Free 30-Min AI Growth Audit / Contact](https://www.buildicy.com/contact): Reach our team or request an audit and tailored quote.
 - [Privacy Policy](https://www.buildicy.com/privacy): Data privacy, ownership, and confidentiality terms.
 
 ## Contact Information

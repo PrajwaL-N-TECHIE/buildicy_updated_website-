@@ -254,13 +254,6 @@ const SCHEMA_ORG_JSON = {
         {
           "@type": "SiteNavigationElement",
           "position": 7,
-          "name": "Founders & Story",
-          "description": "Meet the founders of Buildicy: Mayur P (CTO) and Prajwal N (CEO) — 10 years of engineering collaboration.",
-          "url": "https://www.buildicy.com/founders"
-        },
-        {
-          "@type": "SiteNavigationElement",
-          "position": 8,
           "name": "Get Free Lead-Leak Audit",
           "description": "30-minute strategic audit, custom AI architecture map, and fixed implementation scope estimate.",
           "url": "https://www.buildicy.com/contact"
